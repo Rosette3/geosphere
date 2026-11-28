@@ -26,7 +26,7 @@ html {
     min-height: 120px;
     padding-left: 10%;
 
-    background: #524646;
+    background: #000000;
     color: white;
     border-bottom: 2px solid #575757;
     margin: 0;
@@ -70,7 +70,7 @@ h1 {
     justify-content: center;
     margin-top: 0px;
     
-    background: #A8A492;
+    background: #CB2957;
 }
 
 navbut {
@@ -92,7 +92,7 @@ navbut {
 }
 
 .navigation a {
-    color: #d8d8d8;
+    color: #DDDDDD;
     text-decoration: none;
     font-size: 16px;
     align-items: center;
