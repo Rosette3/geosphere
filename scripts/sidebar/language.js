@@ -1,16 +1,30 @@
 import { translations as sidebarTranslations } from "../../database/lang-sidebar.js";
 import { translations as pageTranslations } from "../../database/lang-page.js";
 
+import { translations as about_en } from "../../database/EN/about_en.js";
+import { translations as about_th } from "../../database/TH/about_th.js";
+import { translations as about_zh } from "../../database/ZH/about_zh.js";
+
 function setLanguage(lang) {
     const sidebar = sidebarTranslations[lang];
     const page = pageTranslations[lang];
 
-    if (!sidebar || !page) {
+    const about = {
+        en: about_en,
+        th: about_th,
+        zh: about_zh
+    }[lang];
+
+    if (!sidebar || !page || !about) {
         console.error("Language not found:", lang);
         return;
     }
 
-    const selected = { ...sidebar, ...page };
+    const selected = {
+        ...sidebar,
+        ...page,
+        ...about
+    };
 
     document.documentElement.lang = lang;
 
@@ -26,22 +40,3 @@ function setLanguage(lang) {
 
     localStorage.setItem("geosphere-language", lang);
 }
-
-const languageToggle = document.getElementById("language-toggle");
-const languageOptions = document.getElementById("language-options");
-
-if (languageToggle && languageOptions) {
-    languageToggle.addEventListener("click", () => {
-        languageOptions.classList.toggle("active");
-    });
-
-    languageOptions.querySelectorAll("button[data-lang]").forEach(button => {
-        button.addEventListener("click", () => {
-            setLanguage(button.dataset.lang);
-            languageOptions.classList.remove("active");
-        });
-    });
-}
-
-const savedLanguage = localStorage.getItem("geosphere-language") || "en";
-setLanguage(savedLanguage);

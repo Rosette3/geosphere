@@ -13,32 +13,220 @@
 <body>
 
 <div class="top">
-    <button id="sidebar-toggle" class="sidebar-toggle" type="button">a</button>
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
     <h1>Geosphere</h1>
-    <p class="smaller">Interactive 3D globe visualization project using Three.js</p>
+    <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
 </div>
 
 <nav class="navigation">
     <navbut>
-        <a href="index.html">Home</a>
-        <a href="news.html">News</a>
-        <a href="countries.html">Countries</a>
-        <a href="organizations.html">Organizations</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="about.html">About</a>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="news.html" data-i18n="news">News</a>
+        <a href="countries.html" data-i18n="countries">Countries</a>
+        <a href="organizations.html" data-i18n="organizations">Organizations</a>
+        <a href="statistics.html" data-i18n="statistics">Statistics</a>
+        <a href="about.html" data-i18n="about">About</a>
     </navbut>
 </nav>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div id="about-banner1">
-        <img id="about-banner" src="about/Top.jpg" alt="">
+    <img id="about-banner" src="about/Top.jpg" alt="Earth from space">
 </div>
 
-<div class = "About">
-    <div class = "top-abanner">
-        <h2>Understanding our world, one story at a time.</h1>
-        <p>GEOSPHERE is an independent digital platform dedicated to exploring global events, geographical information, and international developments. It brings together news, country profiles, and geographical data in one place, helping readers better understand the world around them.</p>
+<div class="about-page">
+
+    <!-- Introduction -->
+    <div class="about-top">
+        <h2 class="about-header">
+            Understanding our world, one story at a time.
+        </h2>
+
+        <p class="introduction">
+            GEOSPHERE is an independent digital platform dedicated to
+            exploring global events, geographical information, and
+            international developments. It brings together news, country
+            profiles, and geographical data in one place, helping readers
+            better understand the world around them.
+        </p>
+    </div>
+
+    <div class="introduction-section">
+        <img class="about-image"
+             src="about/Introduction.jpg"
+             alt="Earth from space">
+
+        <div class="about-content">
+            <h2 class="about-introduction" data-i18n="about_what_is">
+                What is GEOSPHERE?
+            </h2>
+
+            <p class="introduction">
+                GEOSPHERE is an independent digital platform dedicated to examining
+                global news and developments through a geopolitical and geographical
+                perspective. It brings together information from various sources and tools,
+                allowing visitors to fact-check claims using cited sources or submit their own
+                evidence for examination. Through this approach, GEOSPHERE aims to help visitors
+                develop a broader and more informed understanding of the world.
+            </p>
+        </div>
+    </div>
+
+    <div class="introduction-section">
+        <div class="about-content">
+            <h2 class="about-introduction" data-i18n="about_what_we_do">What we do</h2>
+
+            <p class="introduction" data-i18n="about_intro_text">
+                GEOSPHERE brings together several areas of information and
+                interactive features to help visitors explore and understand
+                global developments.
+            </p>
+
+            <ul class="about-list">
+                <li data-i18n="about_global_news">
+                    <strong>Global News:</strong>
+                    Collecting and presenting news about international events,
+                    political developments, and geopolitical affairs.
+                </li>
+
+                <li data-i18n="about_geopolitical">
+                    <strong>Geopolitical Information:</strong>
+                    Exploring relationships between countries, territorial matters,
+                    international disputes, and global affairs.
+                </li>
+
+                <li data-i18n="about_factchecking">
+                    <strong>Fact-checking:</strong>
+                    Providing source-based information to help visitors examine claims,
+                    assess their credibility, and review supporting evidence.
+                </li>
+
+                <li data-i18n="about_geography">
+                    <strong>Geographical Exploration:</strong>
+                    Presenting country profiles, geographical information,
+                    and interactive 3D globe visualizations.
+                </li>
+
+                <li data-i18n="about_organizations">
+                    <strong>International Organizations:</strong>
+                    Providing information about organizations and their roles
+                    in international affairs.
+                </li>
+
+                <li data-i18n="about_statistics">
+                    <strong>Data & Statistics:</strong>
+                    Presenting geographical and country-related data to support
+                    a better understanding of the world.
+                </li>
+            </ul>
+        </div>
+
+        <img class="about-image-2"
+             src="about/What_we_do.jpg"
+             alt="Geographical visualization">
+    </div>
+
+    <div class="about-top">
+        <h2 class="about-header" data-i18n="about_background">Project Background</h2>
+
+        <p class="introduction">
+            GEOSPHERE was created out of an interest in geography and international
+            affairs, as well as curiosity about how global events shape our understanding
+            of the world. The project aims to bring these subjects together in an accessible
+            platform where visitors can explore geographical information, examine international
+            developments, and evaluate information through supporting sources and evidence.
+        </p>
+
+        <p class="introduction">
+            Beyond its purpose as an information platform, GEOSPHERE also serves as a personal
+            learning project. Developed during high school, it was an opportunity to improve my coding
+            and engineering skills through practical experience in website development.
+            Throughout its development, the project has encouraged me to explore new technologies,
+            strengthen my problem-solving abilities, and develop my curiosity, critical thinking,
+            and understanding of programming.
+        </p>
+    </div>
+
+    <h2 class="about-credits" data-i18n="about_credits">Credits & Acknowledgements</h2>
+
+    <div class="introduction-section-2">
+
+        <div class="about-content">
+            <h3>About these credits</h3>
+            <p class="introduction">
+                GEOSPHERE is an independently developed project made possible through
+                open-source technologies, geographical datasets, external resources,
+                and the work of their respective creators.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Project Creator</h3>
+            <p class="introduction">
+                Created and developed by: Rosette3
+                <br><br>
+                Concept, design, development, research, and maintenance of GEOSPHERE.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Libraries & Technologies</h3>
+            <p class="introduction">
+                <a href="https://threejs.org/" target="_blank">Three.js</a>:
+                JavaScript 3D library used to create the interactive globe
+                and geographical visualizations.
+                <br><br>
+                <a href="sources.html">Sources</a>: Additional tools and libraries used throughout development.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Geographical Data & Sources</h3>
+            <p class="introduction">
+                <a href="https://www.naturalearthdata.com/" target="_blank">Natural Earth</a>:
+                Geographical datasets used for country boundaries and map features.
+                <br><br>
+                Additional geographical and statistical resources.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Fonts & Visual Assets</h3>
+            <p class="introduction">
+                <a href="https://fonts.google.com/" target="_blank">Google Fonts</a>:
+                Typography used throughout the website.
+                <br><br>
+                Image sources and visual materials used across the platform.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <h3>Acknowledgements</h3>
+            <p class="introduction">
+                Special thanks to the developers, organizations, and open-source
+                communities whose work and resources helped make GEOSPHERE possible.
+            </p>
+        </div>
+
     </div>
 </div>
+
+
+
+
 
 
 
@@ -58,32 +246,38 @@
 
 
 <div class="info">
-    a
-    <div class="sources">
-        a
-        <div class="footer">
-            <h4>Contact Us</h4>
-        Our Mission
+    <div class="info-section">
+        <h5 data-i18n="footer_about">About GEOSPHERE</h5>
+        <b data-i18n="footer_about_us">About Us</b>
+        <b data-i18n="footer_faq">FAQ</b>
+        <b data-i18n="footer_privacy">Privacy Policy</b>
+    </div>
 
-Editorial Team
-
-Contact Us
-
-Careers
-
-Privacy Policy
-
-Terms of Use
-
-Cookie Policy
-
-Sources & Attribution
-        </div>
+    <div class="info-section">
+        <h5 data-i18n="footer_follow">Follow</h5>
+        <b data-i18n="footer_github">GitHub</b>
+        <b data-i18n="footer_updates">Updates</b>
+        <b data-i18n="footer_social">Social Media</b>
     </div>
 </div>
 
-</body>
-</html>
+<div class="sources">
+    <div class="sources-section">
+        <h5 data-i18n="footer_resources">Resources</h5>
+        <b data-i18n="footer_sources">Data Sources</b>
+        <b data-i18n="footer_documentation">Documentation</b>
+        <b data-i18n="footer_attribution">Attribution</b>
+    </div>
+</div>
+
+<div class="contact">
+    <div class="contact-section">
+        <h5 data-i18n="footer_connect">Connect</h5>
+        <b data-i18n="footer_contact">Contact Us</b>
+        <b data-i18n="footer_feedback">Feedback</b>
+        <b data-i18n="footer_report">Report an Issue</b>
+    </div>
+</div>
 
 
 
@@ -100,7 +294,28 @@ Sources & Attribution
 
 
 
-<!-- Utility Sidebar -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <aside id="utility-sidebar" class="utility-sidebar">
     <div class = "side">
         <div class="sidebar-header">
@@ -113,39 +328,48 @@ Sources & Attribution
 
             <button class="sidebar-button" data-tool="Search">
                 <span class="sidebar-icon">⌕</span>
-                <span class="sidebar-label">Search</span>
+                <span class="sidebar-label" data-i18n="search">Search</span>
             </button>
 
             <button class="sidebar-button" data-tool="Filters">
                 <span class="sidebar-icon">☷</span>
-                <span class="sidebar-label">Filters</span>
+                <span class="sidebar-label" data-i18n="filter">Filters</span>
             </button>
 
             <button class="sidebar-button" data-tool="Saved Articles">
                 <span class="sidebar-icon">▣</span>
-                <span class="sidebar-label">Saved Articles</span>
+                <span class="sidebar-label" data-i18n="saved">Saved Articles</span>
             </button>
 
             <button class="sidebar-button" data-tool="Recently Viewed">
                 <span class="sidebar-icon">◷</span>
-                <span class="sidebar-label">Recently Viewed</span>
+                <span class="sidebar-label" data-i18n="viewed" >Recently Viewed</span>
             </button>
 
             <div class="sidebar-divider"></div>
 
-            <button class="sidebar-button" data-tool="Language">
-                <span class="sidebar-icon">文</span>
-                <span class="sidebar-label">Language</span>
-            </button>
+            <div class="language-section">
+                <button class="sidebar-button" id="language-toggle">
+                    <span class="sidebar-icon">文</span>
+                    <span class="sidebar-label" data-i18n="language">Language</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="language-options" id="language-options">
+                    <button data-lang="en">🇬🇧 English</button>
+                    <button data-lang="th">🇹🇭 ไทย</button>
+                    <button data-lang="zh">🇨🇳 简体中文</button>
+                </div>
+            </div>
 
             <button class="sidebar-button" data-tool="Data Sources">
                 <span class="sidebar-icon">▤</span>
-                <span class="sidebar-label">Data Sources</span>
+                <span class="sidebar-label" data-i18n="sources">Data Sources</span>
             </button>
 
             <button class="sidebar-button" data-tool="Help & Documentation">
                 <span class="sidebar-icon">?</span>
-                <span class="sidebar-label">Help & Documentation</span>
+                <span class="sidebar-label" data-i18n="help">Help & Documentation</span>
             </button>
 
         </div>
@@ -164,18 +388,27 @@ Sources & Attribution
 
             <button class="sidebar-button" data-tool="About GEOSPHERE">
                 <span class="sidebar-icon">ⓘ</span>
-                <span class="sidebar-label">About GEOSPHERE</span>
+                <span class="sidebar-label" data-i18n="about">About GEOSPHERE</span>
             </button>
 
             <div class="sidebar-divider"></div>
 
-            <button class="sidebar-button" data-tool="Settings">
-                <span class="sidebar-icon">⚙</span>
-                <span class="sidebar-label">Settings</span>
-            </button>
+            <div class="theme-section">
+                <button class="sidebar-button" id="theme-toggle">
+                    <span class="sidebar-icon">⚙</span>
+                    <span class="sidebar-label" data-i18n="theme">Theme</span>
+                    <span>⌄</span>
+                </button>
 
+                <div class="theme-options" id="theme-options">
+                    <button data-set-theme="chromatic">Chromatic</button>
+                    <button data-set-theme="light">Light</button>
+                    <button data-set-theme="dark">Dark</button>
+                    <button data-set-theme="midnight">Midnight</button>
+                </div>
+            </div>
         </div>
-    </side>
+    </div>
 
 </aside>
 
@@ -185,15 +418,13 @@ Sources & Attribution
 </div>
 
 <script src="scripts/sidebar.js"></script>
+<script type="module" src="./scripts/sidebar/theme.js"></script>
+<script type="module" src="./scripts/sidebar/language.js"></script>
 
 
 
 
-
-
-
-
-
-
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
+</body>
 </html>

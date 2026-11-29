@@ -134,7 +134,7 @@ navbut {
     top: 125px;
     left: 0;
     width: 250px;
-    height: 2530px;
+    height: 1819px;
     min-height: calc(100*125)px;
     max-height: auto;
     box-sizing: border-box;
@@ -166,7 +166,7 @@ navbut {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
 }
 
 .sidebar-header h2 {
@@ -179,13 +179,16 @@ navbut {
 .sidebar-header button {
     background: none;
     border: none;
+
     color: var(--text);
-    font-size: 25px;
+    font-size: 30px;
+
     cursor: pointer;
     font-family: 'Geist Pixel', 'Kanit', sans-serif;
 }
 
 .side {
+    width: 100%;
     position: sticky;
     top: 20px;
     align-self: start;
@@ -200,7 +203,7 @@ navbut {
 }
 
 .sidebar-bottom {
-    margin-top: 100px;
+    margin-top: 10px;
 }
 
 .sidebar-button {
@@ -279,6 +282,7 @@ navbut {
 
 .language-section {
     position: relative;
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
 }
 
 .language-options {
@@ -318,6 +322,7 @@ navbut {
 
 .theme-section {
     position: relative;
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
 }
 
 .theme-options {
@@ -337,21 +342,16 @@ navbut {
     color: var(--subtext);
     text-align: left;
     font-size: 15px;
-    padding: 3px;
+    padding: 5px 8px;
     cursor: pointer;
     font-family: inherit;
+    border-radius: 3px;
 }
 
 .theme-options button:hover {
-    background: linear-gradient(
-        -90deg,
-        transparent 0%,
-        var(--side-accent1) 100%
-    );
+    background: var(--side-accent2);
     color: var(--text);
 }
-
-
 
 
 
@@ -523,7 +523,7 @@ p {
     gap: 80px;
     padding: 35px 6%;
     padding-left: 300px;
-    margin-top: 1000px;
+    margin-top: 100%;
 
     border-top: 1px solid var(--border);
 }
@@ -649,6 +649,7 @@ b:hover {
     --background-sidebar: #2c2c2c;
     --background-footer: #1a1a1a;
     --navigation: #cb2957;
+    --option: #ffffff;
 
     --border: #575757;
 
@@ -671,6 +672,7 @@ b:hover {
     --background-sidebar: #eeeeee;
     --background-footer: #e6e6e6;
     --navigation: #f0f0f0;
+    --option: #000000;
 
     --border: #d6d6d6;
 
@@ -693,6 +695,7 @@ b:hover {
     --background-sidebar: #2c2c2c;
     --background-footer: #312f2f;
     --navigation: #423636;
+    --option: #ffffff;
 
     --border: #575757;
 
@@ -716,6 +719,7 @@ b:hover {
     --background-sidebar: #111111;
     --background-footer: #000000;
     --navigation: #693325;
+    --option: #ffffff;
 
     --border: #353535;
 

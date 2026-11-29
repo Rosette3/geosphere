@@ -16,7 +16,7 @@ themeToggle.addEventListener("click", () => {
 
 themeOptions.querySelectorAll("button").forEach(button => {
     button.addEventListener("click", () => {
-        setTheme(button.dataset.theme);
+        setTheme(button.dataset.setTheme);
         themeOptions.classList.remove("active");
     });
 });
