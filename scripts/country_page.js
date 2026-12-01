@@ -4,16 +4,6 @@ const params = new URLSearchParams(window.location.search);
 const countryKey = params.get("id");
 const country = Countrylist[countryKey];
 
-document.body.insertAdjacentHTML("beforeend", `
-    <div style="position:fixed; bottom:10px; left:10px;
-    background:white; color:black; padding:15px; z-index:9999;">
-        <p>URL ID: ${countryKey}</p>
-        <p>Database loaded: ${!!Countrylist}</p>
-        <p>Country found: ${!!country}</p>
-        <p>Country name: ${country?.name ?? "Not found"}</p>
-    </div>
-`);
-
 if (!country) throw new Error("Country not found");
 
 document.getElementById("country-city").src = `Cities/${country.city}`;

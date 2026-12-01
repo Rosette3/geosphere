@@ -30,14 +30,19 @@ export const translations = {
         about_technologies: "Libraries & Technologies",
         about_technologies_text: "Additional tools and libraries used throughout development.",
 
-        about_data: "Geographical Data & Sources",
-        about_data_text: "Geographical datasets used for country boundaries and map features.",
+        about_data_text: "Natural Earth: Geographical datasets used for country boundaries and map features.",
+        about_additional_data_text: "Additional geographical and statistical resources.",
 
         about_assets: "Fonts & Visual Assets",
         about_assets_text: "Typography and visual materials used throughout the website.",
 
         about_acknowledgements: "Acknowledgements",
-        about_acknowledgements_text: "Special thanks to the developers, organizations, and open-source communities whose work and resources helped make GEOSPHERE possible."
+        about_acknowledgements_text: "Special thanks to the developers, organizations, and open-source communities whose work and resources helped make GEOSPHERE possible.",
+
+        about_threejs_text: "JavaScript 3D library used to create the interactive globe and geographical visualizations.",
+        about_additional_data_text: "Additional geographical and statistical resources.",
+        about_fonts_text: "Typography used throughout the website.",
+        about_image_sources_text: "Image sources and visual materials used across the platform.",
     },
 
     th: {
@@ -70,14 +75,19 @@ export const translations = {
         about_technologies: "ไลบรารีและเทคโนโลยี",
         about_technologies_text: "เครื่องมือและไลบรารีเพิ่มเติมที่ใช้ในการพัฒนาโครงการ",
 
-        about_data: "ข้อมูลทางภูมิศาสตร์และแหล่งข้อมูล",
         about_data_text: "ชุดข้อมูลทางภูมิศาสตร์ที่ใช้สำหรับขอบเขตประเทศและองค์ประกอบต่าง ๆ บนแผนที่",
+        about_additional_data_text: "แหล่งข้อมูลทางภูมิศาสตร์และสถิติเพิ่มเติม",
 
         about_assets: "แบบอักษรและสื่อประกอบ",
         about_assets_text: "แบบอักษรและสื่อภาพที่ใช้ภายในเว็บไซต์",
 
         about_acknowledgements: "คำขอบคุณ",
-        about_acknowledgements_text: "ขอขอบคุณนักพัฒนา องค์กร และชุมชนโอเพนซอร์สที่มีผลงานและทรัพยากรซึ่งช่วยให้ GEOSPHERE เกิดขึ้นได้"
+        about_acknowledgements_text: "ขอขอบคุณนักพัฒนา องค์กร และชุมชนโอเพนซอร์สที่มีผลงานและทรัพยากรซึ่งช่วยให้ GEOSPHERE เกิดขึ้นได้",
+
+        about_threejs_text: "ไลบรารี JavaScript สำหรับสร้างลูกโลกสามมิติแบบโต้ตอบและการแสดงผลข้อมูลทางภูมิศาสตร์",
+        about_additional_data_text: "แหล่งข้อมูลทางภูมิศาสตร์และสถิติเพิ่มเติม",
+        about_fonts_text: "แบบอักษรที่ใช้ภายในเว็บไซต์",
+        about_image_sources_text: "แหล่งที่มาของภาพและสื่อภาพต่าง ๆ ที่ใช้บนแพลตฟอร์ม",
     },
 
     zh: {
@@ -110,14 +120,19 @@ export const translations = {
         about_technologies: "库与技术",
         about_technologies_text: "开发过程中使用的其他工具和程序库。",
 
-        about_data: "地理数据与来源",
         about_data_text: "用于国家边界和地图要素的地理数据集。",
+        about_additional_data_text: "其他地理和统计数据资源。",
 
         about_assets: "字体与视觉素材",
         about_assets_text: "网站中使用的字体和视觉素材。",
 
         about_acknowledgements: "特别鸣谢",
-        about_acknowledgements_text: "特别感谢为 GEOSPHERE 提供帮助的开发者、组织和开源社区，以及他们所贡献的作品与资源。"
+        about_acknowledgements_text: "特别感谢为 GEOSPHERE 提供帮助的开发者、组织和开源社区，以及他们所贡献的作品与资源。",
+
+        about_threejs_text: "用于创建互动式三维地球仪和地理可视化内容的 JavaScript 库。",
+        about_additional_data_text: "其他地理和统计数据资源。",
+        about_fonts_text: "网站中使用的字体。",
+        about_image_sources_text: "平台中使用的图片来源和视觉素材。",
     }
 };
 console.log("lang-about.js loaded");

@@ -40,12 +40,11 @@ renderer.toneMappingExposure = 1.1;
 renderer.setSize(container.clientWidth, container.clientHeight);
 container.appendChild(renderer.domElement);
 
-// Controls
 const controls = new OrbitControls(camera, renderer.domElement);
 
 controls.enableDamping = true;
 controls.enablePan = false;
-controls.minDistance = 3;
+controls.minDistance = 1.2;
 controls.maxDistance = 6;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 1;
@@ -70,30 +69,48 @@ controls.addEventListener('start', () => {
 controls.addEventListener('end', () => {
     resumeAutoRotateLater();
 });
-// Resize
-window.addEventListener('resize', () => {
-    camera.aspect = container.clientWidth / container.clientHeight;
-    camera.updateProjectionMatrix();
 
-    renderer.setSize(container.clientWidth, container.clientHeight);
-});
 
-// Earth
+
+
 const geometry = new THREE.SphereGeometry(1, 64, 64);
 const textureLoader = new THREE.TextureLoader();
 
 const earthTexture = textureLoader.load(
-    'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg'
+    'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x5400x2700.jpg'
 );
 
 const material = new THREE.MeshStandardMaterial({
-    map: earthTexture
+    map: earthTexture,
+    color: 0xb0b0b0,
+    roughness: 1,
+    metalness: 0
 });
+
+const cloudTexture = textureLoader.load(
+    'https://clouds.matteason.co.uk/images/2048x1024/clouds-alpha.png'
+);
 
 const earth = new THREE.Mesh(geometry, material);
 scene.add(earth);
 
-// Load country data
+// Clouds
+const cloudGeometry = new THREE.SphereGeometry(1.012, 64, 64);
+
+const cloudMaterial = new THREE.MeshBasicMaterial({
+    map: cloudTexture,
+    transparent: true,
+    opacity: 0.15,
+    depthWrite: false
+});
+
+const clouds = new THREE.Mesh(
+    cloudGeometry,
+    cloudMaterial
+);
+
+scene.add(clouds);
+
 const loader = new THREE.FileLoader();
 
 loader.load('data/countries.geojson', (data) => {
@@ -101,10 +118,8 @@ loader.load('data/countries.geojson', (data) => {
 
     countryData = countries.features;
 
-    // Hover layer
     createHoverLayer();
 
-    // Country ID map
     const countryCanvas = createCountryMap(countryData);
     countryContext = countryCanvas.getContext('2d');
 
@@ -126,11 +141,11 @@ loader.load('data/countries.geojson', (data) => {
 
     scene.add(pickingGlobe);
 
-    // Country borders
     const borderMaterial = new THREE.LineBasicMaterial({
         color: 0x8abbd0,
         transparent: true,
-        opacity: 0.65
+        opacity: 0.65,
+        depthWrite: false
     });
 
     countries.features.forEach(feature => {
@@ -147,7 +162,7 @@ loader.load('data/countries.geojson', (data) => {
         polygons.forEach(polygon => {
             polygon.forEach(ring => {
                 const points = ring.map(([longitude, latitude]) =>
-                    coordinatesToVector3(longitude, latitude, 1.01)
+                    coordinatesToVector3(longitude, latitude, 1.002)
                 );
 
                 const borderGeometry = new THREE.BufferGeometry()
@@ -171,7 +186,6 @@ loader.load('data/countries.geojson', (data) => {
     console.log("First country:", countries.features[0]);
 });
 
-// Create country ID map
 function createCountryMap(countries) {
     const width = 2048;
     const height = 1024;
@@ -247,7 +261,7 @@ function highlightCountry(country) {
     if (selectedCountry) {
         hoverContext.beginPath();
         hoverPath(selectedCountry);
-        hoverContext.fillStyle = 'rgba(50, 200, 255, 0.5)';
+        hoverContext.fillStyle = 'rgba(180, 174, 105, 0.5)';
         hoverContext.fill();
     }
 
@@ -255,7 +269,7 @@ function highlightCountry(country) {
     if (country && country !== selectedCountry) {
         hoverContext.beginPath();
         hoverPath(country);
-        hoverContext.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        hoverContext.fillStyle = 'rgba(219, 219, 219, 0.45)';
         hoverContext.fill();
     }
 
@@ -317,14 +331,12 @@ renderer.domElement.addEventListener('click', () => {
     if (selectedCountry === hoveredCountry) {
         selectedCountry = null;
 
-        container.classList.remove('shift-left');
         window.unselectcountry();
 
         console.log('Country deselected');
     } else {
         selectedCountry = hoveredCountry;
 
-        container.classList.add('shift-left');
         window.selectcountry(selectedCountry.properties.name);
 
         console.log('Selected country:', selectedCountry.properties.name);
@@ -341,13 +353,16 @@ renderer.domElement.addEventListener('pointerleave', () => {
 });
 
 // Atmosphere
-const atmosphereGeometry = new THREE.SphereGeometry(1.025, 64, 64);
+// Atmosphere
+const atmosphereGeometry = new THREE.SphereGeometry(1.035, 64, 64);
 
 const atmosphereMaterial = new THREE.MeshBasicMaterial({
-    color: 0x4a9bd8,
+    color: 0x6baed6,
     transparent: true,
-    opacity: 0.12,
-    side: THREE.BackSide
+    opacity: 0.16,
+    side: THREE.BackSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
 });
 
 const atmosphere = new THREE.Mesh(
@@ -357,7 +372,6 @@ const atmosphere = new THREE.Mesh(
 
 scene.add(atmosphere);
 
-// Lighting
 const light = new THREE.DirectionalLight(0xffffff, 2.5);
 light.position.set(5, 3, 5);
 scene.add(light);
@@ -365,11 +379,11 @@ scene.add(light);
 const ambient = new THREE.AmbientLight(0x9bbbd1, 0.7);
 scene.add(ambient);
 
-// Animation
 function animate() {
     requestAnimationFrame(animate);
     controls.update();
     renderer.render(scene, camera);
+    clouds.rotation.y += 0.00005;
 }
 
 animate();

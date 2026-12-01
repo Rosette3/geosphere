@@ -628,7 +628,6 @@ navbut {
     gap: 80px;
     padding: 35px 6%;
     padding-left: 300px;
-    margin-top: 100%;
 
     border-top: 1px solid var(--border);
 }
@@ -681,18 +680,20 @@ h5 {
     margin: 0 0 8px;
 }
 
-b {
+.info a,
+.sources a,
+.contact a {
     color: var(--subtext);
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-
-b:hover {
-        color: var(--text);
+.info a:hover,
+.sources a:hover,
+.contact a:hover {
+    color: var(--text);
 }
-
 
 
 
@@ -792,10 +793,10 @@ b:hover {
     --text: #181613;
     --subtext: #474540;
 
-    --heading: #0e0d0b;
-    --subheading: #221f1c;
-    --text: #0e0d0b;
-    --subtext: #221f1c;
+    --page-heading: #0e0d0b;
+    --page-subheading: #221f1c;
+    --page-text: #0e0d0b;
+    --page-subtext: #221f1c;
 
     --accent: rgb(211, 204, 204);
     --accent2: #d1708c;
@@ -817,9 +818,14 @@ b:hover {
 
     --heading: #ffffff;
     --subheading: #DDDDDD;
-    --text: #DDDDDD;
+    --text: #ffffff;
     --subtext: #aaaaaa;
     --nontext: #9c9c9c;
+
+    --page-heading: #ffffff;
+    --page-subheading: #DDDDDD;
+    --page-text: #ffffff;
+    --page-subtext: #aaaaaa;
 
     --accent: #4a3a85;
     --accent2: #6d5da5;
@@ -839,10 +845,15 @@ b:hover {
 
     --border: #353535;
 
-    --heading: #CFEAE0;
-    --subheading: #A8C9C6;
-    --text: #cbe1e2;
-    --subtext: #9bb0b1;
+    --heading: #ffffff;
+    --subheading: #DDDDDD;
+    --text: #ffffff;
+    --subtext: #aaaaaa;
+
+    --page-heading: #ffffff;
+    --page-subheading: #DDDDDD;
+    --page-text: #ffffff;
+    --page-subtext: #aaaaaa;
 
     --accent: #5B91A3;
     --accent2: #2F4A63;

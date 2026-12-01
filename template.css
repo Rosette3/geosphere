@@ -643,7 +643,8 @@ b:hover {
 
 
 
-:root {
+:root,
+:root[data-theme="chromatic"] {
     --background-main: #fffdfa;
     --background-top: #1a1a1a;
     --background-sidebar: #2c2c2c;
@@ -654,9 +655,14 @@ b:hover {
     --border: #575757;
 
     --heading: #ffffff;
-    --subheading: #DDDDDD;
-    --text: #fafafa;
-    --subtext: #c9c9c9;
+    --subheading: #d4d4d4;
+    --text: #ffffff;
+    --subtext: #d4d4d4;
+
+    --page-heading: #0e0d0b;
+    --page-subheading: #474540;
+    --page-text: #0e0d0b;
+    --page-subtext: #474540;
 
     --accent: #CB2957;
     --accent2: #DDDDDD;
@@ -666,7 +672,7 @@ b:hover {
     --side-accent2: #CB2957;
 }
 
-[data-theme="light"] {
+:root[data-theme="light"] {
     --background-main: #fffdfa;
     --background-top: #e6e6e6;
     --background-sidebar: #eeeeee;
@@ -681,6 +687,11 @@ b:hover {
     --text: #181613;
     --subtext: #474540;
 
+    --page-heading: #0e0d0b;
+    --page-subheading: #221f1c;
+    --page-text: #0e0d0b;
+    --page-subtext: #221f1c;
+
     --accent: rgb(211, 204, 204);
     --accent2: #d1708c;
     --accent3: #CB2957;
@@ -689,7 +700,7 @@ b:hover {
     --side-accent2: #29cbb0;
 }
 
-[data-theme="dark"] {
+:root[data-theme="dark"] {
     --background-main: #444444;
     --background-top: #312f2f;
     --background-sidebar: #2c2c2c;
@@ -701,9 +712,14 @@ b:hover {
 
     --heading: #ffffff;
     --subheading: #DDDDDD;
-    --text: #DDDDDD;
+    --text: #ffffff;
     --subtext: #aaaaaa;
     --nontext: #9c9c9c;
+
+    --page-heading: #ffffff;
+    --page-subheading: #DDDDDD;
+    --page-text: #ffffff;
+    --page-subtext: #aaaaaa;
 
     --accent: #4a3a85;
     --accent2: #6d5da5;
@@ -713,7 +729,7 @@ b:hover {
     --side-accent2: #cb6429;
 }
 
-[data-theme="midnight"] {
+:root[data-theme="midnight"] {
     --background-main: #121212;
     --background-top: #000000;
     --background-sidebar: #111111;
@@ -723,10 +739,15 @@ b:hover {
 
     --border: #353535;
 
-    --heading: #CFEAE0;
-    --subheading: #A8C9C6;
-    --text: #cbe1e2;
-    --subtext: #9bb0b1;
+    --heading: #ffffff;
+    --subheading: #DDDDDD;
+    --text: #ffffff;
+    --subtext: #aaaaaa;
+
+    --page-heading: #ffffff;
+    --page-subheading: #DDDDDD;
+    --page-text: #ffffff;
+    --page-subtext: #aaaaaa;
 
     --accent: #5B91A3;
     --accent2: #2F4A63;

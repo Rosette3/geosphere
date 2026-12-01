@@ -4,13 +4,17 @@ console.log("COUNTRY SELECTOR MODULE LOADED");
 
 function selectcountry(countryName) {
     console.log(news);
-    const panel =
-        document.getElementById("panel")
-    panel.classList.add("active")
-    const country =
-        Countrylist[countryName];
-        if (!country) return;
-        console.log("Selected:", country.name);
+
+    const panel = document.getElementById("panel");
+    panel.classList.add("active");
+
+    console.log("Panel opened");
+    console.log("Globe:", document.getElementById("globeViz"));
+    console.log("Canvas:", document.querySelector("#globeViz canvas"));
+
+    const country = Countrylist[countryName];
+    if (!country) return;
+    console.log("Selected:", country.name);
 
     let newsHTML = "";
     let newsCount = 0;

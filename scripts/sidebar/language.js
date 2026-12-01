@@ -2,13 +2,15 @@
 import { translations as sidebarTranslations } from "../../database/lang-sidebar.js";
 import { translations as pageTranslations } from "../../database/lang-page.js";
 import { translations as aboutTranslations } from "../../database/lang-about.js";
+import { translations as errorTranslations } from "../../database/lang-404.js";
 
 function setLanguage(lang) {
     const sidebar = sidebarTranslations[lang];
     const page = pageTranslations[lang];
     const about = aboutTranslations[lang];
+    const error = errorTranslations[lang];
 
-    if (!sidebar || !page || !about) {
+    if (!sidebar || !page || !about || !error) {
         console.error("Language not found:", lang);
         return;
     }
@@ -16,7 +18,8 @@ function setLanguage(lang) {
     const selected = {
         ...sidebar,
         ...page,
-        ...about
+        ...about,
+        ...error
     };
 
     document.documentElement.lang = lang;
