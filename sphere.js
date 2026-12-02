@@ -376,7 +376,7 @@ const light = new THREE.DirectionalLight(0xffffff, 2.5);
 light.position.set(5, 3, 5);
 scene.add(light);
 
-const ambient = new THREE.AmbientLight(0x9bbbd1, 0.7);
+const ambient = new THREE.AmbientLight(0xffffff, 1.7);
 scene.add(ambient);
 
 function animate() {

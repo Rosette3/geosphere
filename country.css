@@ -386,10 +386,10 @@ navbut {
     margin: 40px auto;
 
     display: grid;
-    grid-template-columns: 1.5fr 0.9fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: 40px;
 
-    color: white;
+    color: var(--page-text);
     font-family: 'Geist Pixel', sans-serif;
 }
 
@@ -398,8 +398,8 @@ navbut {
     grid-row: 1;
 
     padding: 15px;
-    background: #303030;
-    border: 1px solid #484848;
+    background: var(--accent2);
+    border: 2px solid var(--border);
     height: fit-content;
 }
 
@@ -414,26 +414,28 @@ navbut {
 
 #country-flag {
     width: auto;
-    height: 150px;
+    height: 100px;
     object-fit: contain;
     justify-self: center;
 }
 
 .country-city-container {
     position: absolute;
-    width: 330px;
-    height: 600px;
+    margin-top: -15px;
+    margin-left: -15px;
+    width: 436px;
+    height: 700px;
     overflow: hidden;
 }
 
 #country-city {
     position: absolute;
-    width: 100%;
+    width: 110%;
     height: 100%;
     object-fit: cover;
     object-position: center;
 
-    filter: brightness(0.5);
+    opacity: 0.;
 
     mask-image: linear-gradient(
         to bottom,
@@ -443,14 +445,17 @@ navbut {
     );
 }
 #country-name {
-    font-size: 50px;
+    font-size: 30px;
     margin-left: auto;
     margin-right: auto;
     margin-top: auto;
+    align-self: center;
+    justify-self: center;
+    color: var(--page-heading);
 }
 
 #country-fullname {
-    color: #c7c7c7;
+    color: var(--page-subheading);
     font-size: 20px;
     justify-self: center;
     margin-top: 5px;
@@ -469,11 +474,118 @@ navbut {
     font-size: 18px;
 }
 
+.country-profile .country-details-heading {
+    font-size: 18px;
+    background: color-mix(in srgb, var(--accent2) 60%, transparent);
+    border: 1px solid var(--border);
+    padding: 10px;
+}
+
 .country-profile p {
     font-size: 14px;
     line-height: 1.8;
-    color: #ccc;
+    color: var(--page-heading);
 }
+
+
+
+
+
+/* COUNTRY INFORMATION */
+
+.country-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: color-mix(in srgb, var(--accent2) 60%, transparent);
+    border: 1px solid var(--border);
+}
+
+.info-card strong {
+    font-size: 12px;
+    color: var(--page-subtext);
+}
+
+.info-card span {
+    font-size: 15px;
+    color: var(--page-text);
+}
+
+.country-media,
+.country-statistics {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 25px;
+}
+
+.section-description {
+    color: var(--page-subtext);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+.media-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.media-item {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--page-text);
+    font-size: 14px;
+}
+
+.media-item:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.media-item:hover {
+    background: var(--accent2);
+}
+
+#country-statistics {
+    padding: 20px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+    color: var(--page-text);
+    font-size: 13px;
+}
+
+.country-metadata {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #484848;
+    padding-top: 15px;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #999;
+}
+
+.country-metadata a {
+    color: var(--page-subtext);
+    text-decoration: none;
+}
+
+.country-metadata a:hover {
+    color: var(--page-text);
+}
+
+
+
+
 
 
 

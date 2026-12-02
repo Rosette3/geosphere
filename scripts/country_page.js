@@ -15,3 +15,7 @@ document.getElementById("country-population").textContent = country.population ?
 document.getElementById("country-region").textContent = country.region ?? "Unknown";
 document.getElementById("country-government").textContent = country.government ?? "Unknown";
 document.getElementById("country-description").innerHTML = country.description ?? "No description available.";
+document.getElementById("country-currency").textContent = country.currency ?? "Unknown";
+document.getElementById("country-area").textContent = country.area ?? "Unknown";
+document.getElementById("country-time-zones").textContent = country.timeZones ?? "Unknown";
+document.getElementById("country-gdp").textContent = country.gdp ?? "Unknown";
