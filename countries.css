@@ -397,9 +397,9 @@ navbut {
     align-items: center;
 
     padding: 25px;
-    background-color: #303030;
-    border: 1px solid #484848;
-    color: white;
+    background-color: var(--side-accent1);
+    border: 1px solid var(--border);
+    color: var(--page-text);
     text-decoration: none;
 
     transition: 0.2s ease;
@@ -409,8 +409,8 @@ navbut {
     border-color: #8299aa;
     background: linear-gradient(
         180deg,
-        #342f44,
-        #4d4464
+        var(--side-accent1),
+        var(--side-accent2)
     );
     transform: scale(1.05);
     filter: brightness(1.2), contrast(1.1);
@@ -429,12 +429,13 @@ navbut {
     font-size: 18px;
     text-align: center;
     margin: 5px 0 10px;
+    color: var(--page-heading);
 }
 
 .country-card p {
     font-family: 'Geist Pixel', sans-serif;
     font-size: 13px;
-    color: #a5a5a5;
+    color: var(--page-text);
     text-align: center;
     margin: 0;
 }

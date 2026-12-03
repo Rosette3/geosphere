@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,149 +13,198 @@
 
 <body>
 
-<div class="top">
-    <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
-    <h1>Geosphere</h1>
-    <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
-</div>
+    <div class="top">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
+        <h1>Geosphere</h1>
+        <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
+    </div>
 
-<nav class="navigation">
-    <navbut>
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="news.html" data-i18n="news">News</a>
-        <a href="countries.html" data-i18n="countries">Countries</a>
-        <a href="organizations.html" data-i18n="organizations">Organizations</a>
-        <a href="statistics.html" data-i18n="statistics">Statistics</a>
-        <a href="about.html" data-i18n="about">About</a>
-    </navbut>
-</nav>
+    <nav class="navigation">
+        <navbut>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="news.html" data-i18n="news">News</a>
+            <a href="countries.html" data-i18n="countries">Countries</a>
+            <a href="organizations.html" data-i18n="organizations">Organizations</a>
+            <a href="statistics.html" data-i18n="statistics">Statistics</a>
+            <a href="about.html" data-i18n="about">About</a>
+        </navbut>
+    </nav>
 
 
 
-<div id="article-topic-banner">
+    <div id="article-topic-banner">
         <img id="article-topic-image" src="" alt="">
-</div>
+    </div>
 
 
-    
-    
 
 
-<div class = "page">
-    <main class="article-page">
-        
 
-        <main class = "art-top-page">
-            <div class = "head">
-                <h1 id="article-title">Loading article...</h1>
-                <div class="categorization"><p id="article-category"></p> <p id="article-topics"></p></div>
-                <img id="article-image" src="" alt="">
 
-                <div class="article-fact">
-                    <div class="article-meta">
+
+    <div class="page">
+        <main class="article-page">
+            <div class="article-main">
+
+                <!-- Article Overview -->
+                <section class="article-overview">
+
+                    <div class="article-heading">
+                        <h1 id="article-title">Loading article...</h1>
+
+                        <div class="categorization">
+                            <p id="article-category"></p>
+                            <p id="article-topics"></p>
+                        </div>
+                    </div>
+
+                    <img id="article-image" src="" alt="">
+
+                    <div class="article-information">
+                        <span id="article-country"></span>
+                        <span id="article-date"></span>
+                        <span id="article-author"></span>
+                    </div>
+
+                    <p id="article-description"></p>
+
+                    <div id="article-content"></div>
+
+                </section>
+
+
+                <!-- Evaluation -->
+                <section class="article-section evaluation-section">
+
+                    <div class="section-heading">
+                        <h2>Evaluation</h2>
                         <span id="article-evidence"></span>
-                        <span id="article-source"></span>
                     </div>
 
-                    <div class="article-summary">
-                        <h3>Summary</h3>
-                        <p id="article-summary-text"></p>
+                    <div class="evaluation-overview">
+
+                        <div class="evaluation-status">
+                            <span id="article-source"></span>
+                        </div>
+
+                        <div class="evaluation-summary">
+                            <p id="article-summary-text"></p>
+                        </div>
+
                     </div>
 
-                    <details class="article-evidence">
-                    <summary>Evidence & Sources</summary>
-                    <div id="factcheck-details"></div>
+                </section>
+
+
+                <!-- Claims and Evidence -->
+                <section class="article-section claims-section">
+
+                    <div class="section-heading">
+                        <h2>Claims & Evidence</h2>
+                    </div>
+
+                    <details class="claims-dropdown">
+
+                        <summary>
+                            <span>View all claims and evidence</span>
+                            <span class="claims-indicator">+</span>
+                        </summary>
+
+                        <div id="factcheck-details">
+
+                            <!-- Claims will be generated by JavaScript -->
+
+                        </div>
+
                     </details>
 
+                </section>
+
+
+                <!-- Timeline -->
+                <section class="article-section timeline-section">
+
+                    <div class="section-heading">
+                        <h2>Timeline</h2>
+                    </div>
+
+                    <div id="article-timeline">
+
+                        <!-- Timeline entries will go here -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- Prediction and Final Check -->
+                <section class="article-section prediction-section">
+
+                    <div class="section-heading">
+                        <h2>Prediction</h2>
+                    </div>
+
+                    <div id="article-prediction">
+                    </div>
+
+                    <div class="final-check">
+                        <h3>Final Check</h3>
+                        <div id="article-final-tags">
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="article-section suggestions-section">
+
+                    <div class="section-heading">
+                        <h2>Suggestions</h2>
+                    </div>
+                    <p>
+                        Have additional evidence, a different interpretation,
+                        or a suggestion for this article?
+                    </p>
+
+                    <div class="suggestion-form">
+
+                        <label for="suggestion-type">Suggestion type</label>
+                        <select id="suggestion-type">
+                            <option value="evidence">Additional evidence</option>
+                            <option value="interpretation">Alternative interpretation</option>
+                            <option value="correction">Correction</option>
+                            <option value="question">Question</option>
+                            <option value="other">Other suggestion</option>
+                        </select>
+
+                        <label for="suggestion-content">Your suggestion</label>
+
+                        <textarea id="suggestion-content" placeholder="Write your suggestion here..."></textarea>
+
+                        <button id="suggestion-submit" type="button">
+                            Submit suggestion
+                        </button>
+
+                    </div>
+
+                </section>
+            </div>
+
+            <aside class="related-news">
+
+                <h2>Related News</h2>
+
+                <div id="related-news-list">
+
+                    <!-- Related articles will be generated by JavaScript -->
+
                 </div>
 
-                <div class="article-information">
-                    <span id="article-country"></span>
-                    <span id="article-date"></span>
-                    <span id="article-author"></span>
-                </div>
-                
-                <p id="article-description"></p>
-                <div id="article-content"></div>
-            </div>
+            </aside>
 
-            <div class = "sidehead">
-                <h1 id="article-title">Loading article...</h1>
-            </div>
-
-            </div>
-        </div>
         </main>
-
-    </main>
-</div>
-<script type="module" src="scripts/article-selector.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="info">
-    <div class="info-section">
-        <h5 data-i18n="footer_about">About GEOSPHERE</h5>
-        <a href="about.html" data-i18n="footer_about_us">About Us</a>
-        <a href="underconstruction.html" data-i18n="footer_faq">FAQ</a>
-        <a href="underconstruction.html" data-i18n="footer_privacy">Privacy Policy</a>
     </div>
 
-    <div class="info-section">
-        <h5 data-i18n="footer_follow">Follow</h5>
-        <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
-        <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank" rel="noopener noreferrer" data-i18n="footer_updates">Updates</a>
-        <a href="underconstruction.html" data-i18n="footer_social">Social Media</a>
-    </div>
-</div>
-
-<div class="sources">
-    <div class="sources-section">
-        <h5 data-i18n="footer_resources">Resources</h5>
-        <a href="sources.html" data-i18n="footer_sources">Data Sources</a>
-        <a href="underconstruction.html" data-i18n="footer_documentation">Documentation</a>
-        <a href="underconstruction.html" data-i18n="footer_attribution">Attribution</a>
-    </div>
-</div>
-
-<div class="contact">
-    <div class="contact-section">
-        <h5 data-i18n="footer_connect">Connect</h5>
-        <a href="underconstruction.html" data-i18n="footer_contact">Contact Us</a>
-        <a href="underconstruction.html" data-i18n="footer_feedback">Feedback</a>
-        <a href="underconstruction.html" data-i18n="footer_report">Report an Issue</a>
-    </div>
-</div>
+    <script type="module" src="scripts/article-selector.js"></script>
 
 
 
@@ -188,118 +238,184 @@
 
 
 
-
-
-
-<aside id="utility-sidebar" class="utility-sidebar">
-    <div class = "side">
-        <div class="sidebar-header">
-            <h2>Extras</h2>
-            <button id="sidebar-close" type="button">×</button>
+    <div class="info">
+        <div class="info-section">
+            <h5 data-i18n="footer_about">About GEOSPHERE</h5>
+            <a href="about.html" data-i18n="footer_about_us">About Us</a>
+            <a href="underconstruction.html" data-i18n="footer_faq">FAQ</a>
+            <a href="underconstruction.html" data-i18n="footer_privacy">Privacy Policy</a>
         </div>
 
-        <!-- Main tools -->
-        <div class="sidebar-tools">
+        <div class="info-section">
+            <h5 data-i18n="footer_follow">Follow</h5>
+            <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer"
+                data-i18n="footer_github">GitHub</a>
+            <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank"
+                rel="noopener noreferrer" data-i18n="footer_updates">Updates</a>
+            <a href="underconstruction.html" data-i18n="footer_social">Social Media</a>
+        </div>
+    </div>
 
-            <button class="sidebar-button" data-tool="Search">
-                <span class="sidebar-icon">⌕</span>
-                <span class="sidebar-label" data-i18n="search">Search</span>
-            </button>
+    <div class="sources">
+        <div class="sources-section">
+            <h5 data-i18n="footer_resources">Resources</h5>
+            <a href="sources.html" data-i18n="footer_sources">Data Sources</a>
+            <a href="underconstruction.html" data-i18n="footer_documentation">Documentation</a>
+            <a href="underconstruction.html" data-i18n="footer_attribution">Attribution</a>
+        </div>
+    </div>
 
-            <button class="sidebar-button" data-tool="Filters">
-                <span class="sidebar-icon">☷</span>
-                <span class="sidebar-label" data-i18n="filter">Filters</span>
-            </button>
+    <div class="contact">
+        <div class="contact-section">
+            <h5 data-i18n="footer_connect">Connect</h5>
+            <a href="underconstruction.html" data-i18n="footer_contact">Contact Us</a>
+            <a href="underconstruction.html" data-i18n="footer_feedback">Feedback</a>
+            <a href="underconstruction.html" data-i18n="footer_report">Report an Issue</a>
+        </div>
+    </div>
 
-            <button class="sidebar-button" data-tool="Saved Articles">
-                <span class="sidebar-icon">▣</span>
-                <span class="sidebar-label" data-i18n="saved">Saved Articles</span>
-            </button>
 
-            <button class="sidebar-button" data-tool="Recently Viewed">
-                <span class="sidebar-icon">◷</span>
-                <span class="sidebar-label" data-i18n="viewed" >Recently Viewed</span>
-            </button>
 
-            <div class="sidebar-divider"></div>
 
-            <div class="language-section">
-                <button class="sidebar-button" id="language-toggle">
-                    <span class="sidebar-icon">文</span>
-                    <span class="sidebar-label" data-i18n="language">Language</span>
-                    <span>⌄</span>
-                </button>
 
-                <div class="language-options" id="language-options">
-                    <button data-lang="en">🇬🇧 English</button>
-                    <button data-lang="th">🇹🇭 ไทย</button>
-                    <button data-lang="zh">🇨🇳 简体中文</button>
-                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <aside id="utility-sidebar" class="utility-sidebar">
+        <div class="side">
+            <div class="sidebar-header">
+                <h2>Extras</h2>
+                <button id="sidebar-close" type="button">×</button>
             </div>
 
-            <button class="sidebar-button" data-tool="Data Sources">
-                <span class="sidebar-icon">▤</span>
-                <span class="sidebar-label" data-i18n="sources">Data Sources</span>
-            </button>
+            <!-- Main tools -->
+            <div class="sidebar-tools">
 
-            <button class="sidebar-button" data-tool="Help & Documentation">
-                <span class="sidebar-icon">?</span>
-                <span class="sidebar-label" data-i18n="help">Help & Documentation</span>
-            </button>
-
-        </div>
-
-        <!-- Bottom section -->
-        <div class="sidebar-bottom">
-
-            <a href="https://github.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sidebar-button">
-        
-                <span class="sidebar-icon">⌘</span>
-                <span class="sidebar-label">GitHub</span>
-            </a>
-
-            <button class="sidebar-button" data-tool="About GEOSPHERE">
-                <span class="sidebar-icon">ⓘ</span>
-                <span class="sidebar-label" data-i18n="about">About GEOSPHERE</span>
-            </button>
-
-            <div class="sidebar-divider"></div>
-
-            <div class="theme-section">
-                <button class="sidebar-button" id="theme-toggle">
-                    <span class="sidebar-icon">⚙</span>
-                    <span class="sidebar-label" data-i18n="theme">Theme</span>
-                    <span>⌄</span>
+                <button class="sidebar-button" data-tool="Search">
+                    <span class="sidebar-icon">⌕</span>
+                    <span class="sidebar-label" data-i18n="search">Search</span>
                 </button>
 
-                <div class="theme-options" id="theme-options">
-                    <button data-set-theme="chromatic">Chromatic</button>
-                    <button data-set-theme="light">Light</button>
-                    <button data-set-theme="dark">Dark</button>
-                    <button data-set-theme="midnight">Midnight</button>
+                <button class="sidebar-button" data-tool="Filters">
+                    <span class="sidebar-icon">☷</span>
+                    <span class="sidebar-label" data-i18n="filter">Filters</span>
+                </button>
+
+                <button class="sidebar-button" data-tool="Saved Articles">
+                    <span class="sidebar-icon">▣</span>
+                    <span class="sidebar-label" data-i18n="saved">Saved Articles</span>
+                </button>
+
+                <button class="sidebar-button" data-tool="Recently Viewed">
+                    <span class="sidebar-icon">◷</span>
+                    <span class="sidebar-label" data-i18n="viewed">Recently Viewed</span>
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="language-section">
+                    <button class="sidebar-button" id="language-toggle">
+                        <span class="sidebar-icon">文</span>
+                        <span class="sidebar-label" data-i18n="language">Language</span>
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="language-options" id="language-options">
+                        <button data-lang="en">🇬🇧 English</button>
+                        <button data-lang="th">🇹🇭 ไทย</button>
+                        <button data-lang="zh">🇨🇳 简体中文</button>
+                    </div>
+                </div>
+
+                <button class="sidebar-button" data-tool="Data Sources">
+                    <span class="sidebar-icon">▤</span>
+                    <span class="sidebar-label" data-i18n="sources">Data Sources</span>
+                </button>
+
+                <button class="sidebar-button" data-tool="Help & Documentation">
+                    <span class="sidebar-icon">?</span>
+                    <span class="sidebar-label" data-i18n="help">Help & Documentation</span>
+                </button>
+
+            </div>
+
+            <!-- Bottom section -->
+            <div class="sidebar-bottom">
+
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="sidebar-button">
+
+                    <span class="sidebar-icon">⌘</span>
+                    <span class="sidebar-label">GitHub</span>
+                </a>
+
+                <button class="sidebar-button" data-tool="About GEOSPHERE">
+                    <span class="sidebar-icon">ⓘ</span>
+                    <span class="sidebar-label" data-i18n="about">About GEOSPHERE</span>
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="theme-section">
+                    <button class="sidebar-button" id="theme-toggle">
+                        <span class="sidebar-icon">⚙</span>
+                        <span class="sidebar-label" data-i18n="theme">Theme</span>
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="theme-options" id="theme-options">
+                        <button data-set-theme="chromatic">Chromatic</button>
+                        <button data-set-theme="light">Light</button>
+                        <button data-set-theme="dark">Dark</button>
+                        <button data-set-theme="midnight">Midnight</button>
+                    </div>
                 </div>
             </div>
         </div>
+
+    </aside>
+
+    <!-- Temporary notification -->
+    <div id="sidebar-notification" class="sidebar-notification">
+        Coming soon!
     </div>
 
-</aside>
-
-<!-- Temporary notification -->
-<div id="sidebar-notification" class="sidebar-notification">
-    Coming soon!
-</div>
-
-<script src="scripts/sidebar.js"></script>
-<script type="module" src="./scripts/sidebar/theme.js"></script>
-<script type="module" src="./scripts/sidebar/language.js"></script>
+    <script src="scripts/sidebar.js"></script>
+    <script type="module" src="./scripts/sidebar/theme.js"></script>
+    <script type="module" src="./scripts/sidebar/language.js"></script>
 
 
 
 
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
 </body>
+
 </html>

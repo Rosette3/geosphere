@@ -381,31 +381,661 @@ navbut {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .page {
     width: 80%;
     margin-left: auto;
     margin-right: auto;
-
+    margin-top: 20px;
     position: relative;
 }
 
 .article-page {
     position: relative;
+
     width: 80%;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(250px, 2fr);
+    align-items: start;
+    gap: 40px;
+}
+
+.article-main {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+}
+
+.related-news {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    position: flex;
+    top: 30px;
 }
 
 
 
 
+.article-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.article-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#article-title {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--page-heading, #ffffff);
+    margin: 0;
+}
+
+.categorization {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#article-category,
+#article-topics {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 20px;
+    color: var(--page-subheading);
+    margin: 0;
+}
+
+#article-topics {
+    border-left: 1px solid var(--border);
+    padding-left: 15px;
+}
+
+#article-image {
+    display: block;
+
+    width: 100%;
+    max-width: 800px;
+    max-height: 500px;
+    height: 400px;
+    margin: 10px auto 10px;
+    object-fit: cover;
+
+    border: 2px solid var(--border);
+}
+
+.article-information {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: var(--page-subheading);
+    font-size: 18px;
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+}
+
+#article-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--page-text);
+    margin: 10px 0 0;
+}
+
+#article-country,
+#article-date,
+#article-author {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+#article-content p {
+    margin-bottom: 20px;
+}
+
+#article-description {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: var(--page-text, #ffffff);
+    margin: 10px 0 0;
+}
+
+#article-content {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 18px;
+    line-height: 1.9;
+
+    color: var(--page-text, #ffffff);
+    margin-bottom: 30px;
+}
+
+#article-content p {
+    margin-bottom: 20px;
+}
+
+#article-status {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 15px;
+    color: var(--page-heading);
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   SHARED ARTICLE SECTIONS
+======================================== */
+
+.article-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding-top: 25px;
+    border-top: 1px solid #454545;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.section-heading h2 {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--page-heading, #ffffff);
+    margin: 0;
+}
+
+
+/* ========================================
+   EVALUATION
+======================================== */
+
+.evaluation-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 24px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--side-accent2);
+}
+
+.evaluation-status {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--page-heading);
+}
+
+.evaluation-summary {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--page-text);
+}
+
+.evaluation-summary p {
+    margin: 0;
+}
 
 
 
+/* ========================================
+   CLAIMS & EVIDENCE
+======================================== */
+
+.claims-dropdown {
+    background: var(--accent2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    border-left: 8px solid var(--side-accent2);
+}
+
+.claims-dropdown > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 24px;
+
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 15px;
+    color: var(--page-heading);
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.claims-dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+.claims-indicator {
+    font-size: 22px;
+    color: var(--page-text);
+}
+
+.claims-dropdown[open] .claims-indicator {
+    transform: rotate(45deg);
+}
+
+#factcheck-details {
+    padding: 0 24px 24px;
+    color: var(--page-text);
+}
+
+#factcheck-details {
+    padding: 0 24px 24px;
+    color: var(--page-text);
+}
+
+#factcheck-status {
+    color: var(--page-text);
+}
+
+#factcheck-details {
+    padding: 0 24px 24px;
+    color: var(--page-text);
+}
+
+.claim-card {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.claim-card:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.claim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.claim-number {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 12px;
+    color: #999999;
+}
+
+.claim-title {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 19px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.claim-description {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #cccccc;
+}
+
+
+/* Evidence cards */
+
+.claim-evidence {
+    padding: 18px;
+    background: #292929;
+    border: 1px solid #444444;
+    border-radius: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.claim-evidence h4 {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #93bfff;
+    margin: 0;
+}
+
+.claim-evidence p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #cccccc;
+    margin: 0;
+}
+
+
+/* ========================================
+   STATUS LABELS
+======================================== */
+
+.verified {
+    color: #83d6a0;
+}
+
+.partially-verified {
+    color: #e8c36a;
+}
+
+.disputed {
+    color: #f08080;
+}
+
+.unverified {
+    color: #aaaaaa;
+}
+
+.misleading {
+    color: #f0a36b;
+}
+
+
+/* ========================================
+   TIMELINE
+======================================== */
+
+#article-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 10px;
+}
+
+.timeline-entry {
+    position: relative;
+    padding: 0 0 30px 25px;
+    border-left: 1px solid #555555;
+}
+
+.timeline-entry:last-child {
+    border-left-color: transparent;
+}
+
+.timeline-entry::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: -5px;
+
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #aaaaaa;
+}
+
+.timeline-date {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 13px;
+    color: #aaaaaa;
+    margin-bottom: 8px;
+}
+
+.timeline-entry p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #dddddd;
+    margin: 0;
+}
+
+
+/* ========================================
+   PREDICTION
+======================================== */
+
+#article-prediction {
+    padding: 22px;
+    background: #1d1d1d;
+    border: 1px solid #454545;
+    border-radius: 6px;
+}
+
+#article-prediction p {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #cccccc;
+}
+
+.final-check {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.final-check h3 {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+}
+
+#article-final-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.final-tag {
+    padding: 7px 12px;
+    border: 1px solid #555555;
+    border-radius: 4px;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #cccccc;
+}
+
+
+/* ========================================
+   SUGGESTIONS
+======================================== */
+
+.suggestions-section > p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #bbbbbb;
+}
+
+.suggestion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 24px;
+    background: #1d1d1d;
+    border: 1px solid #454545;
+    border-radius: 6px;
+}
+
+.suggestion-form label {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.suggestion-form select,
+.suggestion-form textarea {
+    width: 100%;
+    padding: 12px;
+
+    background: #292929;
+    border: 1px solid #555555;
+
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.suggestion-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.suggestion-form button {
+    width: fit-content;
+    padding: 11px 22px;
+
+    background: #eeeeee;
+    border: none;
+    border-radius: 4px;
+
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 13px;
+    color: #171717;
+
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.suggestion-form button:hover {
+    opacity: 0.8;
+}
+
+
+.related-news {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding-top: 30px;
+    border-top: 1px solid #454545;
+}
+
+#related-news-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+
+/* ========================================
+   ARTICLE TOPIC BANNER
+======================================== */
 
 #article-topic-banner {
     position: absolute;
-    top: 180px; /* Adjust to the bottom of your header + navigation */
+    top: 180px;
     left: 0;
 
     width: 100%;
@@ -416,6 +1046,7 @@ navbut {
     pointer-events: none;
 
     opacity: 0.65;
+
     mask-image: linear-gradient(
         to bottom,
         black 0%,
@@ -432,6 +1063,11 @@ navbut {
     filter: brightness(0.4);
 }
 
+
+/* ========================================
+   OTHER PAGE LAYOUTS
+======================================== */
+
 .art-top-page {
     display: grid;
     grid-template-columns: 5fr 4fr;
@@ -439,115 +1075,32 @@ navbut {
     align-items: stretch;
 }
 
-
-
-
-
-
 .article-topic-page {
     width: 90%;
 }
 
-#article-title {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 25px;
-    color: var(--page-heading);
-    margin-bottom: -20px;
-    margin-right: 50px;
-    margin-left: 0px;
-}
 
-.categorization {
-    display: flex;
-    gap: 30px;
-}
-
-#article-category {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 2cap;
-    color: var(--page-subheading);
-    margin-bottom: 10px;
-}
-
-#article-topics {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 2cap;
-    color: var(--page-subheading);
-    margin-bottom: 10px;
-    border-left: 2px solid #a0a0a0;
-    padding-left: 30px;
-}
-
-#article-image {
-    display: block;
-    width: 100%;
-    max-width: 800px;
-    height: 400px;
-    margin: 20px auto 30px;
-    object-fit: cover;
-}
-
-#article-country {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 15px;
-    color: var(--page-subheading);
-    margin-bottom: 10px;
-}
-
-#article-date {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 15px;
-    color: var(--page-heading);
-    margin-bottom: 10px;
-}
-
-#article-author {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 15px;
-    color: var(--page-subheading);
-    margin-bottom: 10px;
-}
-
-#article-description {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 20px;
-    color: #var(--page-text);
-    margin-bottom: 10px;
-}
-
-#article-content {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 20px;
-    color: #var(--page-text);
-    margin-bottom: 30px;
-}
-
-#article-status {
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 15px;
-    color: #ffffff;
-    margin-bottom: 10px;
-}
-
-
-
-
-
-
-
+/* ========================================
+   LEGACY FACT-CHECK COMPONENTS
+======================================== */
 
 .article-fact {
     display: flex;
     flex-direction: column;
     gap: 18px;
+
     background-color: #242424;
     border: 2px solid #484848;
-    padding: 10px;
+
+    padding: 20px;
+    border-radius: 12px;
 
     font-family: 'Geist Pixel', sans-serif;
     font-size: 15px;
     color: #ffffff;
+
     margin-bottom: 10px;
+    transition: background-color 0.3s ease;
 }
 
 .article-meta {
@@ -563,8 +1116,9 @@ navbut {
 }
 
 .article-evidence {
-    background-color: #242424;
-    border: 2px solid #484848;
+    background: transparent;
+    color: #332929;
+    border: 1px solid rgba(51, 41, 41, 0.35);
     padding: 15px;
 }
 
@@ -573,26 +1127,10 @@ navbut {
     font-weight: bold;
 }
 
-/* Evidence section */
-.article-evidence {
-    background: transparent;
-    color: #332929;
-    border: 1px solid rgba(51, 41, 41, 0.35);
-}
-
-/* Expandable heading */
-.article-evidence summary {
-    font-weight: bold;
-}
-
-/* Claim content */
 .factcheck-claim {
     background: transparent;
-}
-
-/* Claim text */
-.factcheck-claim h4,
-.factcheck-claim p {
+    color: var(--page-text);
+    font-family: 'Geist Pixel', sans-serif;
 }
 
 .factcheck-sources {
@@ -607,29 +1145,24 @@ navbut {
     width: fit-content;
 
     padding: 8px 12px;
-    gap: 100px;
+
     border: 2px solid #112a5f;
-
     color: #8ab4f8;
     text-decoration: none;
+
     background: #13306e;
-    transition: 0.2s ease;
-}
 
-.factcheck-sources a {
-    display: block;
-    width: fit-content;
-
-    color: #8ab4f8;
-    text-decoration: none;
     font-family: 'Geist Pixel', sans-serif;
     font-size: 15px;
+
+    transition: 0.2s ease;
 }
 
 .factcheck-sources a:hover {
     transform: scale(1.05);
-    filter: brightness(1.2), contrast(1.1);
+    filter: brightness(1.2) contrast(1.1);
 }
+
 
 
 
@@ -702,6 +1235,117 @@ navbut {
 }
 
 .article-fact..article-fact.misleading .article-evidence {
+    background-color: #ac4610;
+    color: #332929;
+    border-color: #85380f;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.article-fact {
+    padding: 20px;
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.article-fact.verified {
+    background-color: #2563EB;
+    color: white;
+}
+
+.article-fact.verified .article-evidence {
+    background-color: #1c47a3;
+    color: white;
+    border-color: #15357a;
+}
+
+.article-fact.partially-verified {
+    background-color: #EAB308;
+    color: #332929;
+}
+
+.article-fact.partially-verified .article-evidence {
+    background-color: #F5CD52;
+    color: #332929;
+    border-color: #C99B16;
+}
+
+.article-fact.disputed {
+    background-color: #DC2626;
+    color: white;
+}
+
+.article-fact.disputed .article-evidence {
+    background-color: #a31e1e;
+    color: #332929;
+    border-color: #741717;
+}
+
+.article-fact.unverified {
+    background-color: #737373;
+    color: white;
+}
+
+.article-fact.unverified .article-evidence {
+    background-color: #383838;
+    color: #332929;
+    border-color: #2b2b2b;
+}
+
+.article-fact.misleading {
+    background-color: #EA580C;
+    color: white;
+}
+
+.article-fact.misleading .article-evidence {
     background-color: #ac4610;
     color: #332929;
     border-color: #85380f;

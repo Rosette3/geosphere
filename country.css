@@ -435,7 +435,7 @@ navbut {
     object-fit: cover;
     object-position: center;
 
-    opacity: 0.;
+    opacity: 0.7;
 
     mask-image: linear-gradient(
         to bottom,
@@ -455,7 +455,7 @@ navbut {
 }
 
 #country-fullname {
-    color: var(--page-subheading);
+    color: var(--page-heading);
     font-size: 20px;
     justify-self: center;
     margin-top: 5px;
