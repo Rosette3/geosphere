@@ -79,9 +79,18 @@ if (!article) {
         "article-category": article.category,
         "article-summary-text": factcheck?.factsummary,
         "article-source": article.source,
+        "article-country": article.country,
         "article-date": article.date,
+        "article-author": article.author,
         "article-content": article.content
     };
+
+    const flag = document.getElementById("article-flag");
+
+    if (flag) {
+        flag.src = `flags/${article.country_code}.png`;
+        flag.alt = `${article.country} flag`;
+    }
 
     for (const [id, value] of Object.entries(fields)) {
         const element = document.getElementById(id);
@@ -92,6 +101,31 @@ if (!article) {
                     ? value
                     : "Not specified";
         }
+    }
+
+    // Article organizations
+    const organizationsContainer =
+        document.getElementById("article-organizations");
+
+    if (organizationsContainer) {
+        organizationsContainer.innerHTML = "";
+
+        (article.organizations || []).forEach(org => {
+            const link = document.createElement("a");
+
+            link.className = "organization-link";
+            link.href = org.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.title = `${org.name} • ${org.role}`;
+
+            const logo = document.createElement("img");
+            logo.src = `organization/${org.logo}`;
+            logo.alt = org.name;
+
+            link.appendChild(logo);
+            organizationsContainer.appendChild(link);
+        });
     }
 
     // Article image
@@ -134,12 +168,14 @@ if (!article) {
         }
 
         // Display individual claims
+
+        // Display individual claims
         if (detailsContainer) {
             detailsContainer.innerHTML = "";
 
             claims.forEach(claim => {
-                const claimElement = document.createElement("div");
 
+                const claimElement = document.createElement("div");
                 claimElement.className =
                     `factcheck-claim ${String(claim.status || "unverified")
                         .toLowerCase()
@@ -156,52 +192,119 @@ if (!article) {
 
                 // Claim notes
                 const notes = document.createElement("p");
-                notes.textContent =
-                    claim.notes || "No additional notes.";
+                notes.textContent = claim.notes || "No additional notes.";
 
                 claimElement.append(title, claimStatus, notes);
 
-                // Evidence sources
+                // Evidence container
                 const sources = document.createElement("div");
                 sources.className = "factcheck-sources";
 
+                // Generate evidence cards
                 (claim.evidence || []).forEach(source => {
-                    const sourceLink = document.createElement("a");
 
-                    sourceLink.href = source.url;
-                    sourceLink.target = "_blank";
-                    sourceLink.rel = "noopener noreferrer";
-                    sourceLink.textContent =
-                        source.title || source.source || "View source";
+                    const sourceCard = document.createElement("div");
 
-                    sources.appendChild(sourceLink);
+                    switch (Number(source.template)) {
+                        case 1:
+                            sourceCard.className = "evidence-template template-1";
+                            break;
+
+                        case 2:
+                            sourceCard.className = "evidence-template template-2";
+                            break;
+
+                        case 3:
+                            sourceCard.className = "evidence-template template-3";
+                            break;
+
+                        case 4:
+                            sourceCard.className = "evidence-template template-4";
+                            break;
+
+                        case 5:
+                            sourceCard.className = "evidence-template template-5";
+                            break;
+
+                        default:
+                            sourceCard.className = "evidence-template template-1";
+                            break;
+                    }
+
+                    const relation = source.relation || "inconclusive";
+
+                    sourceCard.classList.add(`relation-${relation}`);
+
+                    const relationLabel = document.createElement("span");
+                    relationLabel.className = "evidence-relation";
+
+                    const relationNames = {
+                        supports: "Supports claim",
+                        contradicts: "Contradicts claim",
+                        context: "Additional context",
+                        inconclusive: "Inconclusive"
+                    };
+
+                    relationLabel.textContent =
+                        relationNames[relation] || "Unclassified";
+
+                    // Evidence type
+                    const type = document.createElement("span");
+                    type.className = "evidence-type";
+                    type.textContent = source.type || "Evidence";
+
+                    // Evidence title
+                    const evidenceTitle = document.createElement("h4");
+                    evidenceTitle.textContent = source.title || "Untitled Source";
+
+                    // Publisher
+                    const publisher = document.createElement("p");
+                    publisher.textContent = source.source || "Unknown Source";
+
+                    // Source link
+                    const link = document.createElement("a");
+                    link.href = source.url || "#";
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = "View Original Source";
+
+                    sourceCard.append(
+                        relationLabel,
+                        type,
+                        evidenceTitle,
+                        publisher,
+                        link
+                    );
+
+                    sources.appendChild(sourceCard);
                 });
 
+                // Attach evidence to claim
                 claimElement.appendChild(sources);
                 detailsContainer.appendChild(claimElement);
+
             });
+        } else {
+
+            if (evidenceContainer) {
+                evidenceContainer.textContent =
+                    "No fact-check information available.";
+            }
+
+            if (detailsContainer) {
+                detailsContainer.textContent =
+                    "No evidence has been added yet.";
+            }
         }
 
-    } else {
-
-        if (evidenceContainer) {
-            evidenceContainer.textContent =
-                "No fact-check information available.";
+        // Loading status
+        if (status) {
+            status.textContent = "Article loaded successfully.";
         }
 
-        if (detailsContainer) {
-            detailsContainer.textContent =
-                "No evidence has been added yet.";
-        }
+        // Debugging information
+        console.log("Article ID:", article.id);
+        console.log("Fact-check entry:", factcheck);
+        console.log("Fact summary:", factcheck?.factsummary);
     }
-
-    // Loading status
-    if (status) {
-        status.textContent = "Article loaded successfully.";
-    }
-
-    // Debugging information
-    console.log("Article ID:", article.id);
-    console.log("Fact-check entry:", factcheck);
-    console.log("Fact summary:", factcheck?.factsummary);
 }

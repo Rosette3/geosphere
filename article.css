@@ -560,7 +560,7 @@ navbut {
     max-width: 800px;
     max-height: 500px;
     height: 400px;
-    margin: 10px auto 10px;
+    margin: 10px auto -10px;
     object-fit: cover;
 
     border: 2px solid var(--border);
@@ -568,11 +568,14 @@ navbut {
 
 .article-information {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 16px;
+    width: 100%;
 
     color: var(--page-subheading);
-    font-size: 18px;
+    font-size: 15px;
     font-family: 'Geist Pixel', 'Kanit', sans-serif;
 }
 
@@ -623,6 +626,85 @@ navbut {
     color: var(--page-heading);
     margin-bottom: 10px;
 }
+
+
+
+
+
+
+
+
+.article-organizations {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.organization-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    border: 1px solid var(--border);
+    border-bottom: 4px solid var(--border);
+    overflow: hidden;
+
+    transition: 0.2s ease;
+}
+
+.organization-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.organization-link:hover {
+    border-color: var(--accent);
+    scale: 1.1;
+    filter: contrast(1.2);
+}
+
+
+
+#article-country,
+#article-date {
+    font-family: 'Geist Pixel', 'Kanit', sans-serif;
+    font-size: 15px;
+    margin: 0;
+}
+
+.article-information1 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.article-country {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-country img {
+    width: auto;
+    height: 24px;
+    object-fit: cover;
+}
+
+#article-flag {
+    width: auto;
+    height: 40px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+
+
+
+
 
 
 /* ========================================
@@ -947,40 +1029,49 @@ navbut {
 ======================================== */
 
 .suggestions-section > p {
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #bbbbbb;
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--page-text);
 }
 
 .suggestion-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 
-    padding: 24px;
-    background: #1d1d1d;
-    border: 1px solid #454545;
-    border-radius: 6px;
+    padding: 20px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--side-accent2);
+    margin-bottom: 40px;
+}
+
+.suggestion-desc {
+    font-family: 'Geist Pixel', sans-serif;
+    font-size: 15px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    color: var(--page-text);
 }
 
 .suggestion-form label {
     font-family: 'Geist Pixel', sans-serif;
-    font-size: 13px;
-    color: #cccccc;
+    font-size: 15px;
+    color: var(--page-text);
 }
 
 .suggestion-form select,
 .suggestion-form textarea {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
 
-    background: #292929;
-    border: 1px solid #555555;
+    background: var(--accent3);
+    border: 1px solid var(--border);
 
     font-family: 'Geist Pixel', 'Kanit', sans-serif;
-    font-size: 20px;
-    color: #ffffff;
+    font-size: 15px;
+    color: var(--page-text);
 }
 
 .suggestion-form textarea {
@@ -992,13 +1083,13 @@ navbut {
     width: fit-content;
     padding: 11px 22px;
 
-    background: #eeeeee;
+    background: var(--accent3);
     border: none;
-    border-radius: 4px;
+    border: 1px solid var(--border);
 
     font-family: 'Geist Pixel', sans-serif;
     font-size: 13px;
-    color: #171717;
+    color: var(--page-text);
 
     cursor: pointer;
     transition: opacity 0.2s;
@@ -1090,7 +1181,7 @@ navbut {
     gap: 18px;
 
     background-color: #242424;
-    border: 2px solid #484848;
+    border: 2px solid var(--border);
 
     padding: 20px;
     border-radius: 12px;
@@ -1133,37 +1224,119 @@ navbut {
     font-family: 'Geist Pixel', sans-serif;
 }
 
+/* ========================================
+   EVIDENCE CONTAINER
+======================================== */
+
 .factcheck-sources {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 20px;
 }
 
-.factcheck-sources a {
-    display: block;
-    width: fit-content;
+/* ========================================
+   BASE EVIDENCE CARD
+======================================== */
 
-    padding: 8px 12px;
+.evidence-template {
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #0e0d0b;
+}
 
-    border: 2px solid #112a5f;
-    color: #8ab4f8;
+.evidence-template h4 {
+    margin: 8px 0;
+    color: #0e0d0b;
+    font-size: 16px;
+}
+
+.evidence-template p {
+    color: #474540;
+    font-size: 14px;
+}
+
+.evidence-template a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
     text-decoration: none;
-
-    background: #13306e;
-
-    font-family: 'Geist Pixel', sans-serif;
-    font-size: 15px;
-
-    transition: 0.2s ease;
 }
 
-.factcheck-sources a:hover {
-    transform: scale(1.05);
-    filter: brightness(1.2) contrast(1.1);
+.evidence-type {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--page-subtext);
 }
 
 
+
+
+
+
+
+
+
+
+/* ========================================
+   EVIDENCE RELATION
+======================================== */
+
+.evidence-template {
+    border-left: 10px solid var(--border);
+    padding: 20px;
+    background: var(--accent3);
+    color: var(--page-text);
+}
+
+/* Supports */
+.evidence-template.relation-supports {
+    border-left-color: #398b60;
+}
+
+/* Contradicts */
+.evidence-template.relation-contradicts {
+    border-left-color: #c34d4d;
+}
+
+/* Additional context */
+.evidence-template.relation-context {
+    border-left-color: #5489bb;
+}
+
+/* Inconclusive */
+.evidence-template.relation-inconclusive {
+    border-left-color: #999999;
+}
+
+/* Relation label */
+.evidence-relation {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 10px;
+    margin-right: 25px;
+}
+
+.relation-supports .evidence-relation {
+    color: #398b60;
+}
+
+.relation-contradicts .evidence-relation {
+    color: #c34d4d;
+}
+
+.relation-context .evidence-relation {
+    color: #5489bb;
+}
+
+.relation-inconclusive .evidence-relation {
+    color: #777777;
+}
 
 
 

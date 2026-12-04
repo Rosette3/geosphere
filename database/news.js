@@ -242,7 +242,7 @@ export const news = [
         id: 16,
         title: "United States Introduces New Artificial Intelligence Regulations",
         country: "United States",
-        image_set: "Flag_of_the_United_States.svg",
+        country_code: "Flag_of_the_United_States.svg",
         date: "2024-09-07",
         time: "14:30",
         timezone: "UTC",
@@ -253,13 +253,13 @@ export const news = [
         content: "Full article content goes here."
     },
 
-    
+
     {
         // IRAN
         id: 17,
         title: "Iran Vows to Confront US Naval Blockade Amid Stalled Negotiations",
         country: "Iran",
-        image_set: "Flag_of_Iran.svg",
+        country_code: "Flag_of_Iran.svg.webp",
         date: "2026-11-23",
         time: "08:03",
         timezone: "UTC",
@@ -278,7 +278,7 @@ export const news = [
         id: 18,
         title: "Thailand and US Discuss Trade Agreement as Commerce Ministry Prepares Further Clarifications",
         country: "Thailand",
-        image_set: "Flag_of_Thailand.svg",
+        country_code: "Flag_of_Thailand.svg",
         date: "2026-11-21",
         time: "03:47",
         timezone: "UTC",
@@ -297,7 +297,7 @@ export const news = [
         id: 19,
         title: "Gen Z Mob Calls for Education Reform at Bangkok's Democracy Monument",
         country: "Thailand",
-        image_set: "Flag_of_Thailand.svg",
+        country_code: "Flag_of_Thailand.svg",
         date: "2026-11-20",
         time: "03:50",
         timezone: "UTC",
@@ -307,15 +307,31 @@ export const news = [
         author: "GEOSPHERE",
         source: "Thairath",
         source_url: "https://en.thairath.co.th/news/local/2973595",
-        content: "A youth network known as the Gen Z Mob scheduled a demonstration at Democracy Monument on Ratchadamnoen Klang Road in Bangkok on 20 November 2026, from 3:00 PM to 7:00 PM. The movement outlined four major demands: reducing educational inequality, restoring student rights and freedoms within schools, recognizing young people as participants in decisions affecting their future, and challenging an education system viewed by the organizers as overly focused on producing labor for the economy. Thai police stated that they would monitor the gathering, facilitate public safety, and respect the constitutional right to peaceful assembly while enforcing relevant laws."
+        content: "A youth network known as the Gen Z Mob scheduled a demonstration at Democracy Monument on Ratchadamnoen Klang Road in Bangkok on 20 November 2026, from 3:00 PM to 7:00 PM. The movement outlined four major demands: reducing educational inequality, restoring student rights and freedoms within schools, recognizing young people as participants in decisions affecting their future, and challenging an education system viewed by the organizers as overly focused on producing labor for the economy. Thai police stated that they would monitor the gathering, facilitate public safety, and respect the constitutional right to peaceful assembly while enforcing relevant laws.",
+
+        organizations: [
+            {
+                name: "Thairath",
+                logo: "THRTH.png",
+                role: "Publisher",
+                url: "https://en.thairath.co.th/news/local/2973595"
+            },
+            {
+                name: "Thai PBS World",
+                logo: "THPBSW.jpg",
+                role: "Coverage",
+                url: "https://www.thaipbsworld.com/shorts/6b0036791c67a044ef9b9553"
+            }
+        ],
+
     }
 
 
 
-        
 
 
 
-    
+
+
 
 ];

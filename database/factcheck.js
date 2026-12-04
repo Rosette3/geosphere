@@ -12,27 +12,31 @@ export const factchecks = [
 
                 evidence: [
                     {
-                       title: "Original Thairath Report",
+                        template: 1,
+                        title: "Original Thairath Report",
                         source: "Thairath",
                         url: "https://en.thairath.co.th/news/local/2973595",
                         type: "News Report",
-                        supports: true
+                        supports: true,
+                        relation: "supports"
                     },
-
                     {
+                        template: 2,
                         title: "Gathering Poster Demonstration Post",
                         source: "Gen Z Mob",
                         url: "https://www.facebook.com/share/p/1Emari1FLK/",
                         type: "Social Media",
-                        supports: true
+                        supports: true,
+                        relation: "supports"
                     },
-
                     {
+                        template: 3,
                         title: "Chulalongkorn's Statement regarding the demonstration",
                         source: "Chulalongkorn University Student Government",
                         url: "https://www.facebook.com/share/p/152maKgFzKE/",
                         type: "Institutional Statement",
-                        supports: true
+                        supports: true,
+                        relation: "supports"
                     }
                 ],
 
@@ -53,7 +57,7 @@ export const factchecks = [
                 statement: "Prime Minister Anutin stated that the Thailand–US trade declaration aims to increase bilateral trade and create more opportunities for Thai products in the US market.",
                 status: "partially-verified",
 
-            
+
                 evidence: [
                     {
                         title: "PM Highlights Details of Thailand–US Trade Deal",

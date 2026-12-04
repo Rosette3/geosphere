@@ -2408,7 +2408,7 @@ export const Countrylist = {
         status: "Available"
     },
 
-    USA: {
+    United_States: {
         name: "United States of America",
         fullname: "United States of America",
         capital: "Washington, D.C.",
