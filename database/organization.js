@@ -1,17 +1,17 @@
 
 export const organizations = [
     {
-        // ORGANIZATION 1
         id: "BBC",
         name: "British Broadcasting Corporation",
         abbreviation: "BBC",
         logo: "BBC.webp",
+        logo_full: "BBC.webp",
 
         type: "International Organization",
+        institution_type: "Public Service Broadcaster",
         founded: "January 1, 2000",
         headquarters: "London, United Kingdom",
 
-        leader: "Name of Leader",
         members: [
             "Country 1",
             "Country 2",
@@ -30,8 +30,10 @@ export const organizations = [
         name: "Thairath",
         abbreviation: "THRTH",
         logo: "THRTH.png",
+        logo_full: "Thairath.png",
 
         type: "Regional Organization",
+        institution_type: "Private Media Company",
         founded: "January 1, 2010",
         headquarters: "Bangkok, Thailand",
 
@@ -52,8 +54,10 @@ export const organizations = [
         name: "Al-Jazeera",
         abbreviation: "AJAZ",
         logo: "AlJZA.png",
+        logo_full: "Al_Jazeera.webp",
 
         type: "International Organization",
+        institution_type: "Media Network",
         founded: "November 1, 1996",
         headquarters: "Doha, Qatar",
 
@@ -75,6 +79,7 @@ export const organizations = [
         name: "Reuters",
         abbreviation: "REUT",
         logo: "REUT.webp",
+        logo_full: "Reuters.webp",
 
         type: "International Organization",
         founded: "January 1, 2010",
@@ -98,6 +103,7 @@ export const organizations = [
         name: "Assoiated Press",
         abbreviation: "AP",
         logo: "AP.webp",
+        logo_full: "Associated-Press.png",
 
         type: "Regional Organization",
         founded: "January 1, 2010",
@@ -121,6 +127,7 @@ export const organizations = [
         name: "Agence France-Presse",
         abbreviation: "AFP",
         logo: "AFP.jpg",
+        logo_full: "Agence_France-Presse.webp",
 
         type: "International Organization",
         founded: "1895",
@@ -144,6 +151,7 @@ export const organizations = [
         name: "Cable News Network",
         abbreviation: "CNN",
         logo: "CNN.webp",
+        logo_full: "CNN.webp",
 
         type: "International Organization",
         founded: "January 1, 2010",
@@ -166,6 +174,7 @@ export const organizations = [
         name: "Bloomberg",
         abbreviation: "BMG",
         logo: "BMG.png",
+        logo_full: "Bloomberg.webp",
 
         type: "International Organization",
         founded: "October 1, 1981",
@@ -188,6 +197,7 @@ export const organizations = [
         name: "Deutsche Welle",
         abbreviation: "DW",
         logo: "DW.jpeg",
+        logo_full: "Deutsche_Welle.webp",
 
         type: "International Organization",
         founded: "May 3, 1953",
@@ -210,6 +220,7 @@ export const organizations = [
         name: "Japan Broadcasting Corporation",
         abbreviation: "NHK",
         logo: "NHK.png",
+        logo_full: "NHK.webp",
 
         type: "International Organization",
         founded: "August 6, 1926",
@@ -232,6 +243,7 @@ export const organizations = [
         name: "South China Morning Post",
         abbreviation: "SCMP",
         logo: "SCMP.png",
+        logo_full: "SCMP.webp",
 
         type: "International Organization",
         founded: "November 6, 1903",
@@ -254,6 +266,7 @@ export const organizations = [
         name: "Channel NewsAsia",
         abbreviation: "CNA",
         logo: "CNA.png",
+        logo_full: "CNA.png",
 
         type: "International Organization",
         founded: "May 1, 1999",
@@ -276,6 +289,7 @@ export const organizations = [
         name: "The Guardian",
         abbreviation: "TGD",
         logo: "TGD.jpg",
+        logo_full: "The_Guardian.webp",
 
         type: "International Organization",
         founded: "May 5, 1821",
@@ -298,6 +312,7 @@ export const organizations = [
         name: "The New York Times",
         abbreviation: "NYT",
         logo: "NYT.png",
+        logo_full: "NewYorkTimes.webp",
 
         type: "International Organization",
         founded: "September 18, 1851",

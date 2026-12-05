@@ -3,7 +3,7 @@ export const topics = [
         id: "iran-war",
         name: "Iran War",
         category: "Conflict & Security",
-        banner: "Iran_War.jpg",
+        banner: "Iran_War.webp",
         description: "Ongoing conflict involving Iran and other parties."
     },
     {
@@ -15,6 +15,13 @@ export const topics = [
     },
     {
         id: "myanmar-civil-war",
+        name: "Myanmar Civil War",
+        category: "Conflict & Security",
+        banner: "Myanmar_War.jpg",
+        description: "The ongoing armed conflict in Myanmar."
+    },
+    {
+        id: "Gen-Z Protests",
         name: "Myanmar Civil War",
         category: "Conflict & Security",
         banner: "Myanmar_War.jpg",

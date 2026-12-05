@@ -88,7 +88,7 @@ if (!article) {
     const flag = document.getElementById("article-flag");
 
     if (flag) {
-        flag.src = `flags/${article.country_code}.png`;
+        flag.src = `flags/${article.country_code}`;
         flag.alt = `${article.country} flag`;
     }
 

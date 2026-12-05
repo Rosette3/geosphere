@@ -278,7 +278,7 @@ export const news = [
         id: 18,
         title: "Thailand and US Discuss Trade Agreement as Commerce Ministry Prepares Further Clarifications",
         country: "Thailand",
-        country_code: "Flag_of_Thailand.svg",
+        country_code: "Flag_of_Thailand.svg.png",
         date: "2026-11-21",
         time: "03:47",
         timezone: "UTC",
@@ -297,7 +297,7 @@ export const news = [
         id: 19,
         title: "Gen Z Mob Calls for Education Reform at Bangkok's Democracy Monument",
         country: "Thailand",
-        country_code: "Flag_of_Thailand.svg",
+        country_code: "Flag_of_Thailand.svg.png",
         date: "2026-11-20",
         time: "03:50",
         timezone: "UTC",
@@ -324,7 +324,62 @@ export const news = [
             }
         ],
 
-    }
+    },
+
+
+{
+    // INTERNATIONAL
+    id: 20,
+    title: "Russia Calls for Foreign Diplomats to Evacuate Kyiv After Attack on German Embassy",
+    country: "Ukraine",
+    country_code: "Flag_of_Ukraine.svg.png",
+    date: "2026-12-03",
+    time: "22:01",
+    timezone: "UTC+7",
+    news_image: "THA_020_International.jpg",
+    desc: "Russian Foreign Ministry spokesperson Maria Zakharova urged foreign governments to evacuate diplomatic personnel from Kyiv following attacks that damaged diplomatic buildings, including Germany's embassy. European officials condemned the incidents and warned about their implications for regional security.",
+    category: "International",
+    author: "GEOSPHERE",
+    source: "Thairath",
+    source_url: "https://en.thairath.co.th/news/foreign/2976237",
+    content: "Russia renewed calls for foreign governments to evacuate their diplomatic personnel from Kyiv following attacks that caused damage to diplomatic buildings. Russian Foreign Ministry spokesperson Maria Zakharova cited concerns over the safety of foreign personnel. Germany and the United Kingdom condemned the incidents, while European officials expressed concern about their potential impact on the ongoing conflict."
+},
+
+{
+    // INTERNATIONAL
+    id: 21,
+    title: "EU Accuses Meta of Failing to Protect Facebook and Instagram Users from Fraudulent Ads",
+    country: "European Union",
+    date: "2026-12-04",
+    time: "01:32",
+    timezone: "UTC+7",
+    news_image: "EU_021_Tech.jpg",
+    desc: "The European Commission accused Meta of failing to adequately protect Facebook and Instagram users from fraudulent advertisements. The preliminary findings could expose the company to significant financial penalties under the Digital Services Act.",
+    category: "Technology",
+    author: "GEOSPHERE",
+    source: "Thairath",
+    source_url: "https://en.thairath.co.th/news/foreign/2976249",
+    content: "The European Commission announced preliminary findings that Meta had failed to adequately assess and manage risks associated with fraudulent advertisements on Facebook and Instagram. The investigation raised concerns about deceptive advertising, including AI-generated content used in financial scams. Meta disputed the allegations, stating that it had removed millions of accounts and fraudulent advertisements. The case remains part of wider regulatory scrutiny of major technology companies in the European Union."
+},
+
+{
+    // THAILAND
+    id: 22,
+    title: "Democrat Party Releases Teaser Exposing N. Nu Regime, Prepares 9 Key Figures to Scrutinize Government",
+    country: "Thailand",
+    country_code: "Flag_of_Thailand.svg.png",
+    date: "2026-12-03",
+    time: "20:19",
+    timezone: "UTC+7",
+    news_image: "THA_022_Politics.jpg",
+    desc: "The Democrat Party announced preparations for an upcoming parliamentary no-confidence debate against the government, revealing plans to deploy nine speakers and raise concerns about governance, corruption, and economic management.",
+    category: "Politics",
+    author: "GEOSPHERE",
+    source: "Thairath",
+    source_url: "https://en.thairath.co.th/news/politic/2976229",
+    content: "The Democrat Party released a promotional statement ahead of the parliamentary no-confidence debate scheduled for December 7–11. Party representatives outlined several issues they intended to raise, including governance, alleged corruption, political favoritism, and economic management. Deputy party leader Satit Wongnongtoey stated that nine speakers had been prepared to participate in the debate, including party leader Abhisit Vejjajiva and former party leader Chuan Leekpai."
+}
+
 
 
 

@@ -1,4 +1,4 @@
-import { organizations } from "../database/organizations.js";
+import { organizations } from "../database/organization.js";
 import { news } from "../database/news.js";
 
 
@@ -12,7 +12,8 @@ const organization = organizations.find(
 // ELEMENT REFERENCES
 
 const profile = document.getElementById("organization-profile");
-const newsGrid = document.getElementById("organization-news");
+const newsHeadline = document.getElementById("organization-news-headline");
+const newsGrid = document.getElementById("organization-news-grid");
 const newsStatus = document.getElementById("news-status");
 
 // HANDLE MISSING ORGANIZATION
@@ -31,11 +32,10 @@ if (!organization) {
     throw new Error(`Organization not found: ${organizationId}`);
 }
 
-// PAGE TITLE
+
 
 document.title = `${organization.name} | GEOSPHERE`;
 
-// ORGANIZATION LOGO
 
 const logo = document.getElementById("organization-logo");
 
@@ -43,7 +43,7 @@ if (logo) {
     logo.alt = `${organization.name} logo`;
 
     if (organization.logo) {
-        logo.src = `Logos/${organization.logo}`;
+        logo.src = `organization_full/${organization.logo_full}`;
 
         logo.onerror = () => {
             logo.onerror = null;
@@ -62,7 +62,7 @@ const fields = {
     "organization-type": organization.type ?? "Unknown",
     "organization-founded": organization.founded ?? "Unknown",
     "organization-headquarters": organization.headquarters ?? "Unknown",
-    "organization-leader": organization.leader ?? "Unknown",
+    "organization-institution-type": organization.institution_type ?? "Unknown",
     "organization-description":
         organization.desc ?? "No description available."
 };
@@ -91,15 +91,22 @@ if (website) {
     }
 }
 
+
 // ORGANIZATION NEWS
 
-if (newsGrid && newsStatus) {
+if (newsHeadline && newsGrid && newsStatus) {
 
-    // Find articles published by this organization
-    const organizationNews = news.filter(
-        article => article.source === organization.name
-    );
+    // Find articles published by or associated with this organization
+    const organizationNews = news
+        .filter(article =>
+            article.source === organization.name ||
+            article.organizations?.some(
+                item => item.name === organization.name
+            )
+        )
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
 
+    newsHeadline.innerHTML = "";
     newsGrid.innerHTML = "";
 
     if (organizationNews.length === 0) {
@@ -108,14 +115,14 @@ if (newsGrid && newsStatus) {
 
         newsStatus.textContent = "";
 
-        organizationNews.forEach(article => {
+        // CREATE ARTICLE CARD
+        function createNewsCard(article, className) {
 
-            // ARTICLE CARD
             const card = document.createElement("a");
-            card.className = "news-card";
+            card.className = className;
             card.href = `article.html?id=${encodeURIComponent(article.id)}`;
 
-            // ARTICLE IMAGE
+            // IMAGE
             const image = document.createElement("img");
             image.src = `News/${article.news_image}`;
             image.alt = article.title ?? "News article";
@@ -125,18 +132,29 @@ if (newsGrid && newsStatus) {
                 image.style.display = "none";
             };
 
-            // ARTICLE TITLE
+            // TITLE
             const title = document.createElement("h3");
             title.textContent = article.title ?? "Untitled article";
 
-            // ARTICLE DATE
+            // DATE
             const date = document.createElement("p");
             date.textContent = article.date ?? "Date not specified";
 
-            // BUILD CARD
             card.append(image, title, date);
 
-            newsGrid.appendChild(card);
+            return card;
+        }
+
+        // FEATURED ARTICLE
+        newsHeadline.appendChild(
+            createNewsCard(organizationNews[0], "news-featured")
+        );
+
+        // SMALLER ARTICLES
+        organizationNews.slice(1, 5).forEach(article => {
+            newsGrid.appendChild(
+                createNewsCard(article, "news-small")
+            );
         });
     }
 

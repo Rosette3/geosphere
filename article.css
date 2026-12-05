@@ -1120,28 +1120,27 @@ navbut {
 
 
 
-/* ========================================
-   ARTICLE TOPIC BANNER
-======================================== */
+
 
 #article-topic-banner {
     position: absolute;
-    top: 180px;
+    top: 170px;
     left: 0;
 
     width: 100%;
-    height: 600px;
+    height: 700px;
 
     overflow: hidden;
     z-index: -1;
     pointer-events: none;
 
     opacity: 0.65;
+    filter: brightness(0.8);
 
     mask-image: linear-gradient(
         to bottom,
         black 0%,
-        black 90%,
+        black 70%,
         transparent 100%
     );
 }
@@ -1151,7 +1150,7 @@ navbut {
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: brightness(0.4);
+
 }
 
 

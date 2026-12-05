@@ -389,7 +389,7 @@ navbut {
 
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
+    gap: 20px;
 
     color: var(--page-text);
     font-family: 'Geist Pixel', sans-serif;
@@ -416,8 +416,10 @@ navbut {
 }
 
 #organization-logo {
-    width: 140px;
-    height: 140px;
+    width: auto;
+    max-width: 400px;
+    height: auto;
+    max-height: 200px;
     object-fit: contain;
     margin-bottom: 15px;
 }
@@ -426,19 +428,21 @@ navbut {
     font-size: 28px;
     color: var(--page-heading);
     margin: 0;
+    margin-top: 10px;
 }
 
 #organization-abbreviation {
     font-size: 16px;
     color: var(--page-subheading);
-    margin-top: 5px;
+    margin-top: -5px;
+    margin-bottom: 0px;
 }
 
 .organization-details,
 .organization-about {
     border-top: 2px solid var(--border);
     padding-top: 10px;
-    margin-top: 15px;
+    margin-bottom: 15px;
 }
 
 .organization-profile h2 {
@@ -457,30 +461,184 @@ navbut {
     overflow-wrap: anywhere;
 }
 
-/* RIGHT: ORGANIZATION NEWS */
 
-.organization-news-section {
-    grid-column: 2;
-    grid-row: 1;
-    min-width: 0;
+.organization-profile .organization-details-heading {
+    font-size: 18px;
+    background: color-mix(in srgb, var(--accent2) 60%, transparent);
+    border: 1px solid var(--border);
+    padding: 10px;
 }
 
-.organization-news-section > h2 {
-    font-size: 25px;
-    margin-top: 0;
+.organization-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: color-mix(in srgb, var(--accent2) 60%, transparent);
+    border: 1px solid var(--border);
+}
+
+.info-card strong {
+    font-size: 12px;
+    color: var(--page-subtext);
+}
+
+.info-card span {
+    font-size: 15px;
     color: var(--page-text);
 }
 
-.organization-news-section .news-subtitle {
-    color: var(--page-subheading);
-    font-size: 14px;
+/* RIGHT: ORGANIZATION NEWS */
+
+/* RECENT NEWS */
+
+.organization-news-section h2 {
+    font-size: 40px;
+    width: 100%;
+    margin-top: 0px;
 }
 
-#organization-news {
+.news-subtitle {
+    font-size: 20px;
+    width: 100%;
+    margin-top: -30px;
+}
+
+#organization-news-headline {
+    width: 100%;
+    margin-top: -10px;
+}
+
+.news-featured {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--page-text);
+    border: 1px solid var(--border);
+    background: var(--accent2);
+    overflow: hidden;
+}
+
+.news-featured img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-featured h3 {
+    font-size: 20px;
+    margin: 12px;
+}
+
+.news-featured p {
+    font-size: 13px;
+    margin: 0 12px 12px;
+    color: var(--page-subheading);
+}
+
+#organization-news-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 12px;
+    margin-top: 15px;
 }
+
+
+.news-small {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    aspect-ratio: 5 / ;
+    text-decoration: none;
+    color: white;
+    background: var(--accent2);
+    border: 2px solid var(--border);
+    overflow: hidden;
+}
+
+.news-small img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* DARK OVERLAY */
+.news-small::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.4) 45%,
+        rgba(0, 0, 0, 0.1) 100%
+    );
+}
+
+/* TEXT */
+.news-small h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 15px;
+    margin: 12px;
+    line-height: 1.4;
+}
+
+.news-small p {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    margin: 0 12px 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* HOVER */
+.news-small:hover img {
+    transform: scale(1.06);
+}
+
+
+.news-small img {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+}
+
+.news-small h3 {
+    font-size: 13px;
+    margin: 8px;
+    line-height: 1.5;
+}
+
+.news-small p {
+    font-size: 11px;
+    margin: 0 8px 8px;
+    color: white;
+}
+
+.news-featured:hover,
+.news-small:hover {
+    border-color: var(--page-subheading);
+    filter: brightness(1.1);
+    filter: contrast(1.1);
+    scale: 1.025;
+    transition: 0.2s ease;
+}
+
+
 
 
 
