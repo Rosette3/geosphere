@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,24 +13,22 @@
 
 <body>
 
-<div class="top">
-    <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
-    <h1>Geosphere</h1>
-    <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
-</div>
+    <div class="top">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
+        <h1>Geosphere</h1>
+        <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
+    </div>
 
-<nav class="navigation">
-    <navbut>
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="news.html" data-i18n="news">News</a>
-        <a href="countries.html" data-i18n="countries">Countries</a>
-        <a href="organizations.html" data-i18n="organizations">Organizations</a>
-        <a href="statistics.html" data-i18n="statistics">Statistics</a>
-        <a href="about.html" data-i18n="about">About</a>
-    </navbut>
-</nav>
-
-
+    <nav class="navigation">
+        <navbut>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="news.html" data-i18n="news">News</a>
+            <a href="countries.html" data-i18n="countries">Countries</a>
+            <a href="organizations.html" data-i18n="organizations">Organizations</a>
+            <a href="statistics.html" data-i18n="statistics">Statistics</a>
+            <a href="about.html" data-i18n="about">About</a>
+        </navbut>
+    </nav>
 
 
 
@@ -42,269 +41,119 @@
 
 
 
-<main class="guide">
 
-    <section class="guide-heading">
-        <p class="eyebrow">GEOSPHERE / USER GUIDE</p>
-        <h2>Countries</h2>
-        <p>
-            Learn how to explore country profiles, understand their
-            information, and examine their international news coverage.
-        </p>
-    </section>
 
-    <div class="guide-layout">
+    <main class="guide">
 
-        <!-- LEFT: EXAMPLE COUNTRY PROFILE -->
-        <div class="example-column">
+        <section class="guide-heading">
+            <p class="eyebrow">GEOSPHERE / USER GUIDE</p>
+            <h2>Countries</h2>
+            <p>
+                Learn how to explore country profiles, understand their
+                information, and examine their international news coverage.
+            </p>
+        </section>
 
-            <div class="example-label">
-                <span>EXAMPLE COUNTRY PROFILE</span>
-                <span class="sample-tag">DEMO</span>
-            </div>
+        <main class="countrypage">
 
-            <article class="country-example">
 
-                <!-- 01 COUNTRY PROFILE -->
-                <section class="profile-section" id="profile">
 
-                    <div class="country-heading">
-                        <div class="flag">🇩🇪</div>
+            <section class="example" id="country-profile">
 
-                        <div>
-                            <p class="eyebrow">COUNTRY PROFILE</p>
-                            <h2>Germany</h2>
-                            <p class="country-fullname">
-                                Federal Republic of Germany
-                            </p>
+                <div class="country-city-container">
+                    <img id="country-city" src="../../Cities/Berlin.jpg" alt="">
+                </div>
+
+                <div class="country-heading">
+                    <h1 id="country-name">Germany</h1>
+                    <p id="country-fullname">Federal Republic of Germany</p>
+                    <img id="country-flag" src="../../Flags/Flag_of_Germany.svg" alt="Country flag">
+                </div>
+
+                <div class="country-details">
+                    <h2 class="country-details-heading">Country Information</h2>
+
+
+                    <div class="country-info-grid">
+                        <div class="info-card">
+                            <strong>Capital</strong>
+                            <span id="country-capital">Berlin</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Population</strong>
+                            <span id="country-population">83,491,249 (2025)</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Region</strong>
+                            <span id="country-region">Central Europe</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Government</strong>
+                            <span id="country-government">Federal Parliamentary Republic</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Currency</strong>
+                            <span id="country-currency">Euro (EUR)</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Area</strong>
+                            <span id="country-area">357,588 km²</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>Time Zones</strong>
+                            <span id="country-time-zones">UTC+1 (CET) / UTC+2 (CEST, summer)</span>
+                        </div>
+
+                        <div class="info-card">
+                            <strong>GDP (Nominal)</strong>
+                            <span id="country-gdp">$5.05 trillion USD (2025)</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="profile-grid">
-                        <div class="profile-item">
-                            <span>Capital</span>
-                            <strong>Berlin</strong>
-                        </div>
+                <!-- About -->
+                <div class="country-about">
+                    <h2>About</h2>
+                    <p id="country-description">Germany is a country in Central Europe, bordered by nine countries and connected to the North and Baltic seas. It is a federal parliamentary republic consisting of 16 states, with political authority shared between federal and state governments. Germany has Europe's largest national economy, supported by automotive manufacturing, engineering, chemicals, finance, technology, and services. Berlin is the national capital, while cities such as Frankfurt, Munich, and Hamburg are important economic centres. Germany is a founding member of the European Union and an influential participant in international diplomacy and trade.</p>
+                </div>
 
-                        <div class="profile-item">
-                            <span>Population</span>
-                            <strong>83,491,249</strong>
-                        </div>
-
-                        <div class="profile-item">
-                            <span>Region</span>
-                            <strong>Central Europe</strong>
-                        </div>
-
-                        <div class="profile-item">
-                            <span>Government</span>
-                            <strong>Federal Parliamentary Republic</strong>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- 02 ABOUT -->
-                <section class="profile-section" id="about">
-
-                    <div class="section-heading">
-                        <span class="section-number">01</span>
-                        <h3>About Germany</h3>
-                    </div>
-
-                    <p class="description">
-                        Germany is a country in Central Europe, bordered
-                        by nine countries and connected to the North and
-                        Baltic seas. It is a federal parliamentary republic
-                        consisting of 16 states, with political authority
-                        shared between federal and state governments.
-
-                        Germany has Europe's largest national economy,
-                        supported by automotive manufacturing, engineering,
-                        chemicals, finance, technology, and services.
-                    </p>
-
-                </section>
-
-                <!-- 03 NEWS MEDIA -->
-                <section class="profile-section" id="media">
-
-                    <div class="section-heading">
-                        <span class="section-number">02</span>
-                        <h3>News Media</h3>
-                    </div>
-
+                <!-- News Media -->
+                <div class="country-media">
+                    <h2>News Media</h2>
                     <p class="section-description">
-                        Selected media organizations associated with Germany.
+                        News organizations originating from or based in this country.
                     </p>
 
-                    <div class="media-list">
-                        <div class="media-item">
-                            <strong>Deutsche Welle</strong>
-                            <span>DW</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>Deutsche Presse-Agentur</strong>
-                            <span>dpa</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>ARD</strong>
-                            <span>Public Broadcasting</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>ZDF</strong>
-                            <span>Public Broadcasting</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>Der Spiegel</strong>
-                            <span>News Magazine</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>Die Zeit</strong>
-                            <span>Newspaper</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>Frankfurter Allgemeine Zeitung</strong>
-                            <span>Newspaper</span>
-                        </div>
-
-                        <div class="media-item">
-                            <strong>Süddeutsche Zeitung</strong>
-                            <span>Newspaper</span>
-                        </div>
+                    <div id="country-media-list" class="media-list">
+                        <!-- Generated by JavaScript -->
                     </div>
+                </div>
 
-                </section>
-
-                <!-- 04 NEWS COVERAGE -->
-                <section class="profile-section" id="coverage">
-
-                    <div class="section-heading">
-                        <span class="section-number">03</span>
-                        <h3>News Coverage</h3>
-                    </div>
-
+                <!-- Statistics -->
+                <div class="country-statistics">
+                    <h2>News Coverage & Statistics</h2>
                     <p class="section-description">
-                        Compare how different media organizations
-                        report and frame the same events.
+                        Statistical information and news coverage analysis.
                     </p>
 
-                    <div class="coverage-placeholder">
-
-                        <div class="coverage-top">
-                            <strong>Media Analysis</strong>
-                            <span class="sample-tag">DEMO DATA</span>
-                        </div>
-
-                        <div class="coverage-row">
-                            <div>
-                                <strong>Political Leaning</strong>
-                                <p>Editorial perspective and political orientation</p>
-                            </div>
-                            <span>Not rated</span>
-                        </div>
-
-                        <div class="coverage-row">
-                            <div>
-                                <strong>Media Reliability</strong>
-                                <p>Reporting standards and reliability assessment</p>
-                            </div>
-                            <span>Not rated</span>
-                        </div>
-
-                        <div class="coverage-row">
-                            <div>
-                                <strong>Coverage Comparison</strong>
-                                <p>Differences in reporting and editorial framing</p>
-                            </div>
-                            <span>Not available</span>
-                        </div>
-
-                        <div class="coverage-row">
-                            <div>
-                                <strong>Evidence Evaluation</strong>
-                                <p>Claims checked against available evidence</p>
-                            </div>
-                            <span>Not available</span>
-                        </div>
-
+                    <div id="country-statistics">
+                        <p>Statistics will be available in a future update.</p>
                     </div>
+                </div>
 
-                    <p class="small-note">
-                        Demonstration only. Actual assessments require
-                        reviewed sources and supporting evidence.
-                    </p>
-
-                </section>
-
-                <!-- 05 STATISTICS -->
-                <section class="profile-section" id="statistics">
-
-                    <div class="section-heading">
-                        <span class="section-number">04</span>
-                        <h3>Statistics</h3>
-                    </div>
-
-                    <div class="statistics-grid">
-                        <div class="stat-item">
-                            <span>Currency</span>
-                            <strong>Euro (EUR)</strong>
-                        </div>
-
-                        <div class="stat-item">
-                            <span>Area</span>
-                            <strong>357,588 km²</strong>
-                        </div>
-
-                        <div class="stat-item">
-                            <span>Time Zones</span>
-                            <strong>UTC+1 / UTC+2</strong>
-                        </div>
-
-                        <div class="stat-item">
-                            <span>GDP (Nominal)</span>
-                            <strong>$5.05 trillion USD</strong>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- 06 OFFICIAL WEBSITE -->
-                <section class="profile-section" id="website">
-
-                    <div class="section-heading">
-                        <span class="section-number">05</span>
-                        <h3>Official Website</h3>
-                    </div>
-
-                    <div class="website-box">
-                        <div>
-                            <span>Federal Government of Germany</span>
-                            <strong>bundesregierung.de</strong>
-                        </div>
-
-                        <a href="https://www.bundesregierung.de/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Visit Website ↗
-                        </a>
-                    </div>
-
-                    <p class="updated">
-                        Last updated: 03 December 2026
-                    </p>
-
-                </section>
-
-            </article>
-
-        </div>
+                <!-- Profile Metadata -->
+                <div class="country-metadata">
+                    <span>Last updated: <span id="country-updated"></span></span>
+                    <a id="country-website" href="#" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+                </div>
+            </section>
+        </main>
 
         <!-- RIGHT: EXPLANATIONS -->
         <aside class="explanation-column">
@@ -392,16 +241,17 @@
 
         </aside>
 
-    </div>
+        </div>
 
-    <footer class="guide-footer">
-        <a href="../../countries.html">← Return to Countries</a>
-        <span>GEOSPHERE / USER GUIDE</span>
-    </footer>
+        <footer class="guide-footer">
+            <a href="../../countries.html">← Return to Countries</a>
+            <span>GEOSPHERE / USER GUIDE</span>
+        </footer>
 
-</main>
+    </main>
 
 </body>
+
 </html>
 
 
@@ -435,8 +285,10 @@
 
     <div class="info-section">
         <h5 data-i18n="footer_follow">Follow</h5>
-        <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
-        <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank" rel="noopener noreferrer" data-i18n="footer_updates">Updates</a>
+        <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer"
+            data-i18n="footer_github">GitHub</a>
+        <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank" rel="noopener noreferrer"
+            data-i18n="footer_updates">Updates</a>
         <a href="underconstruction.html" data-i18n="footer_social">Social Media</a>
     </div>
 </div>
@@ -494,16 +346,16 @@
 
 
 
+
+<!-- SIDEBAR -->
 <aside id="utility-sidebar" class="utility-sidebar">
-    <div class = "side">
+    <div class="side">
         <div class="sidebar-header">
             <h2>Extras</h2>
             <button id="sidebar-close" type="button">×</button>
         </div>
 
-        <!-- Main tools -->
         <div class="sidebar-tools">
-
             <button class="sidebar-button" data-tool="Search">
                 <span class="sidebar-icon">⌕</span>
                 <span class="sidebar-label" data-i18n="search">Search</span>
@@ -521,7 +373,12 @@
 
             <button class="sidebar-button" data-tool="Recently Viewed">
                 <span class="sidebar-icon">◷</span>
-                <span class="sidebar-label" data-i18n="viewed" >Recently Viewed</span>
+                <span class="sidebar-label" data-i18n="viewed">Recently Viewed</span>
+            </button>
+
+            <button class="sidebar-button" onclick="window.location.href='explaination.html'">
+                <span class="sidebar-icon">✜</span>
+                <span class="sidebar-label" data-i18n="explanation">Explanation</span>
             </button>
 
             <div class="sidebar-divider"></div>
@@ -549,17 +406,10 @@
                 <span class="sidebar-icon">?</span>
                 <span class="sidebar-label" data-i18n="help">Help & Documentation</span>
             </button>
-
         </div>
 
-        <!-- Bottom section -->
         <div class="sidebar-bottom">
-
-            <a href="https://github.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sidebar-button">
-        
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="sidebar-button">
                 <span class="sidebar-icon">⌘</span>
                 <span class="sidebar-label">GitHub</span>
             </a>
@@ -587,17 +437,16 @@
             </div>
         </div>
     </div>
-
 </aside>
 
-<!-- Temporary notification -->
 <div id="sidebar-notification" class="sidebar-notification">
     Coming soon!
 </div>
 
-<script src="scripts/sidebar.js"></script>
-<script type="module" src="./scripts/sidebar/theme.js"></script>
-<script type="module" src="./scripts/sidebar/language.js"></script>
+<script src="../../scripts/sidebar.js"></script>
+<script type="module" src="../../scripts/sidebar/theme.js"></script>
+<script type="module" src="../../scripts/sidebar/language.js"></script>
+
 
 
 
@@ -605,4 +454,5 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
 </body>
+
 </html>

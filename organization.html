@@ -194,9 +194,8 @@
 
 
 
-
 <aside id="utility-sidebar" class="utility-sidebar">
-    <div class="side">
+    <div class = "side">
         <div class="sidebar-header">
             <h2>Extras</h2>
             <button id="sidebar-close" type="button">×</button>
@@ -222,7 +221,12 @@
 
             <button class="sidebar-button" data-tool="Recently Viewed">
                 <span class="sidebar-icon">◷</span>
-                <span class="sidebar-label" data-i18n="viewed">Recently Viewed</span>
+                <span class="sidebar-label" data-i18n="viewed" >Recently Viewed</span>
+            </button>
+
+            <button class="sidebar-button" onclick="window.location.href='explaination.html'">
+                <span class="sidebar-icon">✜</span>
+                <span class="sidebar-label" data-i18n="explanation">Explanation</span>
             </button>
 
             <div class="sidebar-divider"></div>
@@ -256,13 +260,16 @@
         <!-- Bottom section -->
         <div class="sidebar-bottom">
 
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="sidebar-button">
-
+            <a href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sidebar-button">
+        
                 <span class="sidebar-icon">⌘</span>
                 <span class="sidebar-label">GitHub</span>
             </a>
 
-            <button class="sidebar-button" data-tool="About GEOSPHERE">
+            <button class="sidebar-button" onclick="window.location.href='about.html'" data-tool="About GEOSPHERE">
                 <span class="sidebar-icon">ⓘ</span>
                 <span class="sidebar-label" data-i18n="about">About GEOSPHERE</span>
             </button>

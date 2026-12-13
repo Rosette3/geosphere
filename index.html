@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,122 +13,135 @@
 
 <body>
 
-<div class="top">
-    <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
-    <h1>Geosphere</h1>
-    <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
-</div>
+    <div class="top">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button">🌣</button>
+        <h1>Geosphere</h1>
+        <p class="smaller" data-i18n="tagline">Interactive 3D globe visualization project using Three.js</p>
+    </div>
 
-<nav class="navigation">
-    <navbut>
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="news.html" data-i18n="news">News</a>
-        <a href="countries.html" data-i18n="countries">Countries</a>
-        <a href="organizations.html" data-i18n="organizations">Organizations</a>
-        <a href="statistics.html" data-i18n="statistics">Statistics</a>
-        <a href="about.html" data-i18n="about">About</a>
-    </navbut>
-</nav>
+    <nav class="navigation">
+        <navbut>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="news.html" data-i18n="news">News</a>
+            <a href="countries.html" data-i18n="countries">Countries</a>
+            <a href="organizations.html" data-i18n="organizations">Organizations</a>
+            <a href="statistics.html" data-i18n="statistics">Statistics</a>
+            <a href="about.html" data-i18n="about">About</a>
+        </navbut>
+    </nav>
 
 
-<div class = "page">
-<section class="headline-section">
-    <h2>TODAY'S HEADLINES</h2>
-    <div class="headline-layout">
+    <div class="page">
+        <section class="headline-section">
+            <h2>TODAY'S HEADLINES</h2>
+            <div class="headline-layout">
 
-        <article class="main-headline" id="featured-headline">
-            <span class="headline-label">TOP STORY</span>
-            <h2>Main headline goes here</h2>
-            <div class="bottom-headline">
-                <p class="headline-description">
-                    Short description of today's biggest story.
-                </p>
-                <span class="headline-meta">
-                    Country · Category · Date
-                </span>
+                <article class="main-headline" id="featured-headline">
+                    <span class="headline-label">TOP STORY</span>
+                    <h2>Main headline goes here</h2>
+                    <div class="bottom-headline">
+                        <p class="headline-description">
+                            Short description of today's biggest story.
+                        </p>
+                        <span class="headline-meta">
+                            Country · Category · Date
+                        </span>
+                    </div>
+                </article>
+
+                <div class="latest-news">
+                    <h3>LATEST NEWS</h3>
+                    <div id="latest-news">
+                        <!--aaaaaa-->
+                    </div>
+                </div>
             </div>
-        </article>
+        </section>
 
-        <div class="latest-news">
-            <h3>LATEST NEWS</h3>
-            <div id="latest-news">
-                <!--aaaaaa-->
+
+
+        <div class="Globe">
+            <div id="globeViz"></div>
+
+            <div class="app">
+                <div id="panel">
+                    <p id="newsText">
+                        Select a country
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+
+        <div class="home-news">
+            <div id="home-articles">
+                <button class="RArt" id="RandomArticles">
+                    <span>
+                        Article
+                    </span>
+                </button>
+                <button class="LArt" id="LatestArticles">
+                    <span>
+                        Latest
+                    </span>
+                </button>
+                <button class="TArt" id="TopArticles">
+                    <span>
+                        Top Articles
+                    </span>
+                </button>
+                <button class="RGArt" id="RegionalArticles">
+                    <span>
+                        Regional
+                    </span>
+                </button>
+                <button class="TDArt" id="TrendingArticles">
+                    <span>
+                        Trending
+                    </span>
+                </button>
+            </div>
 
 
-
-<div class="Globe">
-    <div id="globeViz"></div>
-
-    <div class="app">
-        <div id="panel">
-        <p id="newsText">
-            Select a country
-        </p>
+            <div id="news-grid">
+                <div class="news-card">
+                    <SuggestedNews id="news-container1"></SuggestedNews>
+                </div>
+                <div class="news-card">
+                    <SuggestedNews id="news-container2"></SuggestedNews>
+                </div>
+                <div class="news-card">
+                    <SuggestedNews id="news-container3"></SuggestedNews>
+                </div>
+                <div class="news-card">
+                    <SuggestedNews id="news-container4"></SuggestedNews>
+                </div>
+                <div class="news-card">
+                    <SuggestedNews id="news-container5"></SuggestedNews>
+                </div>
+                <div class="news-card">
+                    <SuggestedNews id="news-container6"></SuggestedNews>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
+        <div>
+            <button onclick="randomNews()">
+                Random Article
+            </button>
 
-<div class="home-news">
-     <div id="home-articles">
-    <button class ="RArt" id="RandomArticles">
-        <span>
-            Article
-        </span>
-    </button>
-    <button class ="LArt" id="LatestArticles">
-        <span>
-            Latest
-        </span>
-    </button>
-    <button class ="TArt" id="TopArticles">
-        <span>
-            Top Articles
-        </span>
-    </button>
-    <button class ="RGArt" id="RegionalArticles">
-        <span>
-            Regional
-        </span>
-    </button>
-    <button class ="TDArt" id="TrendingArticles">
-        <span>
-            Trending
-        </span>
-    </button>
-</div>
+            <div id="news1"></div>
 
+            <button onclick="randomNews()">
+                Country News
+            </button>
 
-    <div id="news-grid">
-        <div class="news-card"><SuggestedNews id="news-container1"></SuggestedNews></div>
-        <div class="news-card"><SuggestedNews id="news-container2"></SuggestedNews></div>
-        <div class="news-card"><SuggestedNews id="news-container3"></SuggestedNews></div>
-        <div class="news-card"><SuggestedNews id="news-container4"></SuggestedNews></div>
-        <div class="news-card"><SuggestedNews id="news-container5"></SuggestedNews></div>
-        <div class="news-card"><SuggestedNews id="news-container6"></SuggestedNews></div>
-    </div>
-</div>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
-<div>
-    <button onclick="randomNews()">
-        Random Article
-    </button>
-
-    <div id="news1"></div>
-
-    <button onclick="randomNews()">
-        Country News
-    </button>
-
-</div>
-</page>
+        </div>
+        </page>
 </body>
 <!-- TEMPORARY BUTTONS TO CONNECT TO GLOBE LATER! -->
 
-    </div>
+</div>
+
 </html>
 
 <script type="module" src="scripts/home/headlines.js"></script>
@@ -144,8 +158,10 @@
 
     <div class="info-section">
         <h5 data-i18n="footer_follow">Follow</h5>
-        <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
-        <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank" rel="noopener noreferrer" data-i18n="footer_updates">Updates</a>
+        <a href="https://github.com/Rosette3/geosphere" target="_blank" rel="noopener noreferrer"
+            data-i18n="footer_github">GitHub</a>
+        <a href="https://github.com/Rosette3/geosphere/releases/tag/Pre-Alpha" target="_blank" rel="noopener noreferrer"
+            data-i18n="footer_updates">Updates</a>
         <a href="underconstruction.html" data-i18n="footer_social">Social Media</a>
     </div>
 </div>
@@ -205,7 +221,7 @@
 
 
 <aside id="utility-sidebar" class="utility-sidebar">
-    <div class = "side">
+    <div class="side">
         <div class="sidebar-header">
             <h2>Extras</h2>
             <button id="sidebar-close" type="button">×</button>
@@ -231,7 +247,12 @@
 
             <button class="sidebar-button" data-tool="Recently Viewed">
                 <span class="sidebar-icon">◷</span>
-                <span class="sidebar-label" data-i18n="viewed" >Recently Viewed</span>
+                <span class="sidebar-label" data-i18n="viewed">Recently Viewed</span>
+            </button>
+
+            <button class="sidebar-button" onclick="window.location.href='explaination.html'">
+                <span class="sidebar-icon">✜</span>
+                <span class="sidebar-label" data-i18n="explanation">Explanation</span>
             </button>
 
             <div class="sidebar-divider"></div>
@@ -265,16 +286,13 @@
         <!-- Bottom section -->
         <div class="sidebar-bottom">
 
-            <a href="https://github.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sidebar-button">
-        
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="sidebar-button">
+
                 <span class="sidebar-icon">⌘</span>
                 <span class="sidebar-label">GitHub</span>
             </a>
 
-            <button class="sidebar-button" data-tool="About GEOSPHERE">
+            <button class="sidebar-button" onclick="window.location.href='about.html'" data-tool="About GEOSPHERE">
                 <span class="sidebar-icon">ⓘ</span>
                 <span class="sidebar-label" data-i18n="about">About GEOSPHERE</span>
             </button>
@@ -315,4 +333,5 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
 </body>
+
 </html>

@@ -496,6 +496,147 @@ navbut {
 }
 
 
+/* STATISTICS EXTENSIONS */
+
+/* EVALUATION SUMMARY */
+
+.evaluation-summary {
+    display: grid;
+    grid-template-columns: 0.7fr 2fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.evaluation-rate {
+    padding: 22px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+}
+
+.evaluation-rate span {
+    font-size: 13px;
+}
+
+.evaluation-rate h3 {
+    font-size: 36px;
+    margin: 15px 0 0;
+}
+
+.evaluation-breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* PANELS */
+
+.statistics-panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h3,
+.panel-heading h4 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    color: var(--page-heading);
+}
+
+.panel-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--page-subtext);
+    margin: 0;
+}
+
+/* CHART CONTAINERS */
+
+.chart-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--background-main);
+    color: var(--page-subtext);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* SUBSECTIONS */
+
+.statistics-subsection {
+    margin-top: 45px;
+}
+
+.statistics-subsection > h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--page-heading);
+}
+
+/* LIST CONTAINERS */
+
+.statistics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 120px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--background-main);
+    color: var(--page-subtext);
+    font-size: 13px;
+}
+
+/* INSTITUTIONAL TIMELINE */
+
+.timeline-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-height: 180px;
+    padding: 25px;
+    background: var(--accent2);
+    border: 1px solid var(--border);
+    color: var(--page-subtext);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .evaluation-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .evaluation-breakdown {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-panel {
+        padding: 15px;
+    }
+
+    .chart-container {
+        min-height: 220px;
+    }
+
+    .statistics-subsection {
+        margin-top: 35px;
+    }
+}
 
 
 
